@@ -18,11 +18,32 @@ This sample runs for three and a half minutes and was made with Nodal Glass's ow
 
 The repository holds a compressed copy of about 43 MB to keep downloads small. The app itself records at full quality.
 
+## Recent improvements
+
+### December 2026
+
+![Primes mode: a wave that jumps at the prime numbers, under a mandala](screenshots/frame-primes.jpg)
+
+- **Hear the primes.** A new Primes mode adds up waves from the Riemann zeros and strikes a note wherever the sum jumps, which happens at the prime numbers. See [Hear the primes](#hear-the-primes).
+- **Pattern explorer.** A new Patterns mode steps through the 16 plate patterns one at a time, each with its own note and an explanation. See [Mode](#mode).
+- **Real sand.** A switch that shows one sand shared by all the notes, as on a real plate. See [why several notes at once is tricky](#why-several-notes-at-once-is-tricky).
+- **Riemann zeros scale.** Notes spaced like numbers tied to the primes. See [Notes from the prime numbers](#notes-from-the-prime-numbers).
+- **The About box.** A fixed box at the bottom of the panel explains whatever you point at or tap. See [The About box](#the-about-box).
+- **Presets.** Six one-tap setups, including the three from [Suggested settings](#suggested-settings).
+- **Share links.** Copy a link that opens Nodal Glass with your exact setup. Links copied from a downloaded copy point at the public site, so anyone can open them. See [Presets and share links](#presets-and-share-links).
+
+### September 2026
+
+- **First release**, with the four voices, play-along keys, tunings, mandala and square plates, and the video recorder.
+- **A sample video** in this guide. See [See it in action](#see-it-in-action).
+- **New starting setup**: the 12-fold mandala, A = 432 Hz tuning, and the note readout hidden until you turn it on.
+
 ---
 
 ## Contents
 
 - [See it in action](#see-it-in-action)
+- [Recent improvements](#recent-improvements)
 - [Getting started](#getting-started)
 - [A tour of the controls](#a-tour-of-the-controls)
 - [Recording a video for YouTube](#recording-a-video-for-youtube)
@@ -71,21 +92,35 @@ The panel on the right holds every setting. Press **H** to hide it for a clean, 
 
 ### The About box
 
+<img src="screenshots/panel-about.png" width="380" align="right" alt="The About box explaining the Real sand switch">
+
 A box pinned to the bottom of the panel explains whatever you point at, tab to, tap or change: what it does, what to look or listen for, and which parts are real science and which are artistic. When you aren't pointing at anything, it describes what is playing. Press the **About** bar to fold it down to one line, which is how it starts on phones.
 
+<br clear="right">
+
 ### Presets and share links
+
+<img src="screenshots/panel-presets.png" width="380" align="right" alt="The Presets panel">
 
 - **Presets** are one-tap setups: Calm 528 Hz, Classic plate, Cool blues, Real sand, Riemann zeros and Hear the primes. Each one sets everything up and starts the sound. Your volume and recording settings are left alone.
 - **Copy share link** copies a link that holds your current sound, tuning, colors, visuals and mode. Anyone who opens it gets the same setup.
 - **Reset all** puts the sound, tuning, colors and visuals back to how they started.
 
+<br clear="right">
+
 ### Mode
+
+<img src="screenshots/panel-mode-patterns.png" width="380" align="right" alt="The Mode panel, set to Patterns">
 
 - **Music** plays the four drifting voices. This is the normal mode.
 - **Patterns** steps through the 16 plate patterns one at a time. Each one plays its own note, and the About box explains its numbers and its shape. Use the arrow buttons or the **←** and **→** keys.
 - **Primes** plays a wave built from the Riemann zeros that jumps at the prime numbers. See [Hear the primes](#hear-the-primes).
 
 The four voices pause in Patterns and Primes.
+
+<br clear="right">
+
+![Pattern 6 of 16 on the square plate, in Patterns mode](screenshots/frame-pattern.jpg)
 
 ### Voices
 
@@ -276,6 +311,8 @@ When two notes sound together on a real plate, the sand can only settle where *b
 
 To see what one sand would really do, turn on **Real sand** under Visuals, or tap the **Real sand** preset. Then switch voices off one at a time and watch the lines come back.
 
+![Real sand with two notes: the lines break into scattered spots](screenshots/frame-real-sand.jpg)
+
 ![Two notes on a real plate versus in Nodal Glass](screenshots/science-two-notes.jpg)
 
 ### About the mandalas
@@ -299,9 +336,13 @@ It's a real piece of mathematics to listen to. It isn't a hidden message.
 
 ### Hear the primes
 
+![Primes mode: the wave jumps at 17, 19 and 23, and more gently at 16](screenshots/frame-primes.jpg)
+
 Set **Mode** to **Primes**, or tap the **Hear the primes** preset. A marker counts slowly upward from 2, and a strip under the pattern shows a wave: the sum of one wave for each Riemann zero. Wherever the wave jumps, a note is struck and a pattern lights up.
 
 Nobody tells the wave what a prime is. Nodal Glass works out the zeros itself and adds up their waves, and the jumps land on the primes by themselves. They also land, more gently, on powers of primes such as 4, 8 and 9.
+
+<img src="screenshots/panel-mode-primes.png" width="380" align="right" alt="The Mode panel, set to Primes, with the Zeros slider and the running count">
 
 The **Zeros** slider sets how many zeros go into the sum, and it's the heart of the idea:
 
@@ -310,6 +351,8 @@ The **Zeros** slider sets how many zeros go into the sum, and it's the heart of 
 - **A few hundred zeros** give a flat line that jumps right at the primes. From 2 to 100 there are 35 primes and prime powers. With 300 or 1,000 zeros the wave has exactly 35 clear peaks, one on each.
 
 The panel keeps count as it plays, so you can check this for yourself.
+
+<br clear="right">
 
 What's real and what's artistic:
 
