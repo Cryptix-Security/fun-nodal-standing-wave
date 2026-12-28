@@ -42,7 +42,7 @@ button,select,input{font:inherit;color:inherit}
 .frame{position:relative;max-width:100%}
 #gl{display:block;width:100%;height:100%;border-radius:6px;background:var(--ink-2)}
 
-.rail{min-height:0;overflow-y:auto;background:var(--panel);border-left:1px solid var(--hair);padding-block:22px 32px;padding-inline:20px;display:flex;flex-direction:column;gap:28px}
+.rail{min-height:0;overflow-y:auto;background:var(--panel);border-left:1px solid var(--hair);padding-block:22px 0;padding-inline:20px;display:flex;flex-direction:column;gap:28px}
 .brand h1{margin:0;font:700 27px/1.05 var(--f-display);letter-spacing:.01em;text-wrap:balance}
 .brand p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:36ch}
 .transport{display:flex;gap:8px}
@@ -149,7 +149,28 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
 .toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:8px 14px;border-radius:8px;border:1px solid var(--hair-strong);background:var(--panel);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
+.seg.wide{display:grid;grid-auto-columns:1fr;width:100%}
+.seg.wide label{text-align:center}
+.modebox{display:grid;gap:10px}
+.stepper{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:8px}
+.stepper .mono{text-align:center;font-size:12.5px}
+.linkout{width:100%;min-height:30px;padding:0 10px;border-radius:var(--r);border:1px solid var(--hair-strong);background:var(--field);font:11.5px var(--f-mono);color:var(--muted)}
+.rail[data-mode="explore"] .voices,.rail[data-mode="primes"] .voices{opacity:.45}
+.strip{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;min-height:96px;max-height:190px;pointer-events:none;border-radius:0 0 6px 6px}
+.frame.has-strip .hud{bottom:auto;top:44px}
+/* the About box stays pinned to the bottom of the rail and explains whatever was last pointed at, focused or changed */
+.info{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:0 20px max(12px,env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--hair-strong)}
+.info-h{appearance:none;display:flex;align-items:center;gap:8px;width:100%;padding:11px 0 7px;border:0;background:none;text-align:left;cursor:pointer}
+.info-k{font:600 11px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex:none}
+.info-t{flex:1;min-width:0;font:600 13px/1.3 var(--f-body);color:var(--sand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info-h svg{width:10px;height:6px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.5}
+.info.min .info-h svg{transform:rotate(180deg)}
+.info-b{margin:0;height:156px;overflow-y:auto;color:var(--text);font-size:12.5px;line-height:1.55}
+.info.min .info-b{display:none}
+.info.min .info-h{padding-bottom:0}
+
 @media (max-width:860px){
+  .info-b{height:auto;min-height:58px;max-height:156px}
   .app{grid-template-columns:minmax(0,1fr);height:auto;min-height:100%}
   .stage{height:min(64vh,120vw)}
   .app.bare{height:100%}
@@ -169,6 +190,7 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
       <canvas id="gl" role="img" aria-label="Animated plate pattern. Each sounding note draws its own vibration mode in its own color."></canvas>
       <div class="rec-badge" id="recBadge" hidden><span class="rec-dot"></span><span id="recBadgeTime">REC 00:00</span></div>
       <div class="hud" id="hud" aria-hidden="true"></div>
+      <canvas class="strip" id="strip" hidden aria-hidden="true"></canvas>
       <button class="start-ov" id="startOv" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Start the sound <kbd>Space</kbd></button>
       <p class="nogl" id="noGL" hidden>This browser can't draw the pattern because WebGL is off or unavailable.</p>
     </div>
@@ -187,6 +209,38 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
       <button class="btn icon" id="panelBtn" type="button" aria-label="Hide controls" title="Hide controls (H)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h12v11H2zm1.5 1.5v8H9V4zm7 0v8h2V4z"/></svg></button>
       <button class="btn icon" id="fsBtn" type="button" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v1.6H3.6V7H2zm7 0h5v5h-1.6V3.6H9zM2 9h1.6v3.4H7V14H2zm10.4 0H14v5H9v-1.6h3.4z"/></svg></button>
     </div>
+
+    <section aria-labelledby="secPre">
+      <h2 class="sec" id="secPre">Presets</h2>
+      <div class="chips" id="presets" role="group" aria-labelledby="secPre"></div>
+      <div class="row-btns">
+        <button class="btn small" id="shareBtn" type="button">Copy share link</button>
+        <button class="btn small" id="resetBtn" type="button">Reset all</button>
+      </div>
+      <input class="linkout" id="shareOut" type="text" readonly hidden aria-label="Share link">
+    </section>
+
+    <section aria-labelledby="secMode">
+      <h2 class="sec" id="secMode">Mode</h2>
+      <div class="seg wide" id="modeSeg" role="radiogroup" aria-labelledby="secMode">
+        <input type="radio" name="mode" id="modeV" value="voices"><label for="modeV">Music</label>
+        <input type="radio" name="mode" id="modeE" value="explore"><label for="modeE">Patterns</label>
+        <input type="radio" name="mode" id="modeP" value="primes"><label for="modeP">Primes</label>
+      </div>
+      <div class="modebox" id="exBox" hidden>
+        <div class="stepper">
+          <button class="btn icon" id="exPrev" type="button" aria-label="Previous pattern"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5v11L3 8z"/></svg></button>
+          <span class="mono" id="exLbl" role="status"></span>
+          <button class="btn icon" id="exNext" type="button" aria-label="Next pattern"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5v11L13 8z"/></svg></button>
+        </div>
+      </div>
+      <div class="modebox" id="prBox" hidden>
+        <div class="field"><label for="zeros">Zeros</label><input type="range" id="zeros" min="0" max="6" step="1"><output id="zerosOut" for="zeros"></output></div>
+        <p class="hint" id="prLive"></p>
+        <p class="hint" id="prSum"></p>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </section>
 
     <section aria-labelledby="secVoices">
       <h2 class="sec" id="secVoices">Voices</h2>
@@ -246,6 +300,7 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
         <div class="field"><label for="glass">Glass</label><input type="range" id="glass" min="0" max="1.6" step="0.05"><output id="glassOut" for="glass"></output></div>
         <div class="field"><label for="lines">Sand lines</label><input type="range" id="lines" min="1" max="12" step="0.5"><output id="linesOut" for="lines"></output></div>
       </div>
+      <label class="check"><input type="checkbox" id="sandChk">Real sand: one sand shared by all notes</label>
       <label class="check"><input type="checkbox" id="readoutChk">Show the note readout on the stage</label>
     </section>
 
@@ -288,9 +343,12 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
       <p>Each note is tied to one vibration mode of an idealized square plate, written (m, n). Low notes get simple modes and high notes busier ones, the way real plates behave.</p>
       <p>The bright lines mark where sand would gather, at the places that stay still. The colored panes between them are the parts that move. Their slow pulsing is the standing wave's back-and-forth, slowed from hundreds of cycles a second to a few seconds.</p>
       <p>Choose the Plate resonances scale to hear each mode at its true relative pitch, proportional to m² + n². With several notes at once, real sand would blur into dots, so here each voice draws its own lines in its own color.</p>
+      <p>The Riemann zeros scale keeps the spacing of the first 16 Riemann zeros, numbers deeply tied to the primes. Added together in large numbers, waves at these frequencies peak at the primes and their powers. The starting pitch and the patterns are an artistic choice, and no healing or hidden message is implied.</p>
+      <p>Mode switches between the music, a tour of the 16 patterns one at a time, and a wave built from the Riemann zeros that jumps at the prime numbers. Real sand, under Visuals, shows what a single sand would do with several notes at once. The About box at the bottom of this panel explains whatever you point at or tap.</p>
       <dl class="keysmap">
         <dt><kbd>Space</kbd></dt><dd>Start or stop</dd>
         <dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Hold or release a note</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next pattern, in Patterns mode</dd>
         <dt><kbd>R</kbd></dt><dd>Start or stop recording</dd>
         <dt><kbd>H</kbd></dt><dd>Hide or show controls</dd>
         <dt><kbd>F</kbd></dt><dd>Full screen</dd>
@@ -298,6 +356,10 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
       <p class="credit">Nodal Glass is a just-for-fun side project from <a href="https://github.com/Cryptix-Security" target="_blank" rel="noopener">Cryptix Security</a>. It's free to use. If you enjoy it, you can <a href="https://github.com/sponsors/Cryptix-Security" target="_blank" rel="noopener">support it on GitHub Sponsors</a>.</p>
       <p class="credit"><a href="https://github.com/Cryptix-Security/fun-nodal-standing-wave" target="_blank" rel="noopener">Project page and guide on GitHub</a></p>
     </section>
+    <div class="info" id="info">
+      <button class="info-h" id="infoBtn" type="button" aria-expanded="true" aria-controls="infoBody"><span class="info-k">About</span><span class="info-t" id="infoTitle"></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      <p class="info-b" id="infoBody"></p>
+    </div>
   </aside>
 </div>
 
@@ -310,13 +372,17 @@ const now = () => performance.now() / 1000;
 
 /* ---------- musical and visual tables ---------- */
 const MODES = [[1,2,1],[1,3,-1],[2,3,1],[1,4,-1],[2,4,1],[3,4,-1],[1,5,1],[2,5,-1],[3,5,1],[1,6,-1],[2,6,1],[4,5,-1],[3,6,1],[1,7,-1],[4,6,1],[2,7,-1]];
+/* heights of the first 16 nontrivial zeros of the Riemann zeta function, one per mode */
+const ZEROS = [14.134725,21.022040,25.010858,30.424876,32.935062,37.586178,40.918719,43.327073,48.005151,49.773832,52.970321,56.446248,59.347044,60.831779,65.112544,67.079811];
+/* a scale has either iv (semitone steps, repeated each octave) or ratios (one fixed ratio to the key note per mode) */
 const SCALES = {
   'minor-penta': {label: 'Minor pentatonic', iv: [0,3,5,7,10]},
   'major-penta': {label: 'Major pentatonic', iv: [0,2,4,7,9]},
   'dorian': {label: 'Dorian', iv: [0,2,3,5,7,9,10]},
   'lydian': {label: 'Lydian', iv: [0,2,4,6,7,9,11]},
   'hirajoshi': {label: 'Hirajōshi', iv: [0,2,3,7,8]},
-  'plate': {label: 'Plate resonances (m² + n²)', iv: null}
+  'plate': {label: 'Plate resonances (m² + n²)', ratios: MODES.map(([m, n]) => (m * m + n * n) / 5)},
+  'riemann': {label: 'Riemann zeros (prime numbers)', ratios: ZEROS.map(z => z / ZEROS[0])}
 };
 const NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const ROOTS = {}; NAMES.forEach((n, i) => { ROOTS[i] = {label: n}; });
@@ -350,14 +416,31 @@ const PLAYER = {name: 'Played', fill: '#D9CBB0', line: '#FFF8EA', om: .6, gain: 
 V.forEach(v => { v.f = rgb(v.fill); v.l = rgb(v.line); v.next = Infinity; });
 PLAYER.f = rgb(PLAYER.fill); PLAYER.l = rgb(PLAYER.line);
 const KEY_DEG = [4,5,6,7,8,9,10,11];
+/* how many Riemann zeros the Primes mode can add together */
+const ZSTOPS = [1, 3, 10, 30, 100, 300, 1000];
+/* one-tap setups: each starts from the default settings and changes only what is listed */
+const PRESETS = {
+  calm: {label: 'Calm 528 Hz', help: 'A 12-fold mandala in the major pentatonic scale, built on 528 Hz with just intonation and a held drone. Slow, slightly turning and very smooth.',
+    s: {plate: 'm12', scale: 'major-penta', tuning: 'freq', freq: 528, intonation: 'just', holdDrone: true, pace: .7, rotation: 6, shimmer: .6, reverb: .6}},
+  classic: {label: 'Classic plate', help: 'The plain square plate with standard tuning. This is the closest to Chladni’s real sand-on-metal experiment.',
+    s: {plate: 'square', tuning: 'a440'}},
+  blues: {label: 'Cool blues', help: 'An 8-fold mandala with every voice in a shade of blue or violet, stronger glass and finer sand lines.',
+    s: {plate: 'm8', glass: 1.3, lines: 3.5, colors: ['#6C7BEA', '#4FA8E0', '#9B7BE8', '#5B5FD6', '#B9C4F5']}},
+  sand: {label: 'Real sand', help: 'Two voices on a square plate with Real sand switched on. One sand gathers only where both notes leave the plate still, as it would in real life.',
+    s: {plate: 'square', tuning: 'a440', sand: true, voices: [true, true, false, false]}},
+  riemann: {label: 'Riemann zeros', help: 'Three voices drifting through notes spaced like the first Riemann zeros, with a pure tone and a slow pace. Tense and strange.',
+    s: {scale: 'riemann', timbre: 'sine', pace: .7, reverb: .55, voices: [true, true, true, false]}},
+  primes: {label: 'Hear the primes', mode: 'primes', help: 'Switches to Primes mode. A wave built from 1,000 Riemann zeros counts upward and strikes a note at every prime number and prime power.',
+    s: {zeros: 1000}}
+};
 
 /* ---------- settings ---------- */
-let reduceMotion = false;
-try { reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+let reduceMotion = false, narrow = false;
+try { reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; narrow = matchMedia('(max-width:860px)').matches; } catch (e) {}
 const DEF = {scale: 'minor-penta', root: 9, timbre: 'organ', pace: 1, volume: .8, reverb: .45,
   plate: 'm12', zoom: 1, rotation: 0, shimmer: reduceMotion ? .4 : 1, glass: 1, lines: 5, readout: false,
   frame: '1080p', fps: 30, quality: 'std', autostop: 0, fade: true, voices: [true, true, true, true],
-  tuning: 'a432', freq: 528, intonation: 'equal', holdDrone: false,
+  tuning: 'a432', freq: 528, intonation: 'equal', holdDrone: false, sand: false, zeros: 1000, help: !narrow,
   colors: ['#8B83E8', '#4FC39C', '#F2C66B', '#E0605A', '#D9CBB0']};
 const S = Object.assign({}, DEF, {voices: DEF.voices.slice(), colors: DEF.colors.slice()});
 try {
@@ -367,20 +450,53 @@ try {
     for (const k in DEF) if (o && o[k] !== undefined && typeof o[k] === typeof DEF[k]) S[k] = o[k];
   }
 } catch (e) {}
-if (!SCALES[S.scale]) S.scale = DEF.scale;
-if (!TIMBRES[S.timbre]) S.timbre = DEF.timbre;
-if (!PLATES[S.plate]) S.plate = DEF.plate;
-if (!FRAMES[S.frame]) S.frame = DEF.frame;
-if (!(S.root >= 0 && S.root <= 11)) S.root = DEF.root;
-if (S.fps !== 30 && S.fps !== 60) S.fps = 30;
-if (S.quality !== 'std' && S.quality !== 'high') S.quality = 'std';
-if (!['a440', 'a432', 'freq'].includes(S.tuning)) S.tuning = 'a432';
-if (!(S.freq >= 20 && S.freq <= 2000)) S.freq = 528;
-if (S.intonation !== 'equal' && S.intonation !== 'just') S.intonation = 'equal';
-if (!Array.isArray(S.colors) || S.colors.length !== 5) S.colors = DEF.colors.slice();
-S.colors = S.colors.map((c, i) => (typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c)) ? c : DEF.colors[i]);
-if (!Array.isArray(S.voices) || S.voices.length !== 4) S.voices = DEF.voices.slice();
-S.voices = S.voices.map(Boolean);
+const RANGES = {pace: [.5, 2], volume: [0, 1], reverb: [0, 1], zoom: [.6, 2.5], rotation: [-60, 60], shimmer: [0, 3], glass: [0, 1.6], lines: [1, 12]};
+function sanitize() {
+  if (!SCALES[S.scale]) S.scale = DEF.scale;
+  if (!TIMBRES[S.timbre]) S.timbre = DEF.timbre;
+  if (!PLATES[S.plate]) S.plate = DEF.plate;
+  if (!FRAMES[S.frame]) S.frame = DEF.frame;
+  if (!(S.root >= 0 && S.root <= 11)) S.root = DEF.root;
+  if (S.fps !== 30 && S.fps !== 60) S.fps = 30;
+  if (S.quality !== 'std' && S.quality !== 'high') S.quality = 'std';
+  if (!['a440', 'a432', 'freq'].includes(S.tuning)) S.tuning = 'a432';
+  if (!(S.freq >= 20 && S.freq <= 2000)) S.freq = 528;
+  if (S.intonation !== 'equal' && S.intonation !== 'just') S.intonation = 'equal';
+  if (!ZSTOPS.includes(S.zeros)) S.zeros = DEF.zeros;
+  for (const k in RANGES) S[k] = Number.isFinite(S[k]) ? clamp(S[k], RANGES[k][0], RANGES[k][1]) : DEF[k];
+  if (!Array.isArray(S.colors) || S.colors.length !== 5) S.colors = DEF.colors.slice();
+  S.colors = S.colors.map((c, i) => (typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c)) ? c : DEF.colors[i]);
+  if (!Array.isArray(S.voices) || S.voices.length !== 4) S.voices = DEF.voices.slice();
+  S.voices = S.voices.map(Boolean);
+}
+/* share links: the settings that make up a setup travel in the page address, after the # */
+const SHARE_KEYS = ['scale', 'root', 'timbre', 'pace', 'reverb', 'tuning', 'freq', 'intonation', 'holdDrone', 'plate', 'zoom', 'rotation', 'shimmer', 'glass', 'lines', 'sand', 'zeros'];
+function settingsBase() {
+  const o = {};
+  SHARE_KEYS.forEach(k => { o[k] = DEF[k]; });
+  o.voices = DEF.voices.slice(); o.colors = DEF.colors.slice();
+  return o;
+}
+function readShare(hash) {
+  const p = new URLSearchParams(String(hash || '').replace(/^#/, '')), s = {};
+  let n = 0;
+  SHARE_KEYS.forEach(k => {
+    if (!p.has(k)) return;
+    const v = p.get(k), d = DEF[k];
+    s[k] = typeof d === 'number' ? Number(v) : typeof d === 'boolean' ? v === 'true' : v;
+    n++;
+  });
+  const vs = p.get('voices'), cs = p.get('colors'), m = p.get('mode'), pat = parseInt(p.get('pattern'), 10);
+  if (/^[01]{4}$/.test(vs || '')) { s.voices = vs.split('').map(c => c === '1'); n++; }
+  if (/^([0-9a-f]{6}-){4}[0-9a-f]{6}$/i.test(cs || '')) { s.colors = cs.split('-').map(c => '#' + c); n++; }
+  const out = {s, mode: m === 'explore' || m === 'primes' ? m : 'voices', pattern: pat >= 1 && pat <= 16 ? pat - 1 : 0};
+  if (out.mode !== 'voices') n++;
+  return n ? out : null;
+}
+let mode = 'voices', exK = 0, bootShare = null;
+try { bootShare = readShare(location.hash); } catch (e) {}
+if (bootShare) { Object.assign(S, settingsBase(), bootShare.s); mode = bootShare.mode; exK = bootShare.pattern; }
+sanitize();
 V.forEach((v, i) => { v.on = S.voices[i]; });
 /* each voice's sand-line color is its fill color mixed most of the way to white */
 function applyColor(i, hex) {
@@ -417,7 +533,7 @@ function baseFreq() {
 }
 function degFreq(k) {
   const sc = SCALES[S.scale], b = baseFreq();
-  if (!sc.iv) { const m = MODES[k][0], n = MODES[k][1]; return b / 5 * (m * m + n * n); }
+  if (sc.ratios) return b * sc.ratios[k];
   const L = sc.iv.length, iv = sc.iv[k % L];
   const ratio = S.intonation === 'just' ? JI[iv] : Math.pow(2, iv / 12);
   return b * ratio * Math.pow(2, Math.floor(k / L));
@@ -429,6 +545,9 @@ function noteName(f, withCents) {
   if (withCents !== false && Math.abs(c) >= 3) s += (c > 0 ? ' +' : ' −') + Math.abs(c) + '¢';
   return s;
 }
+const zeroFreq = k => baseFreq() * ZEROS[k] / ZEROS[0];
+/* layers marked zero always use the Riemann spacing, whatever scale is chosen */
+const layerFreq = L => L.zero ? zeroFreq(L.deg) : degFreq(L.deg);
 const hzNum = f => { const r = Math.round(f); return Math.abs(f - r) < 0.05 ? String(r) : f.toFixed(1); };
 const hz = f => hzNum(f) + ' Hz';
 const modeLbl = k => '(' + MODES[k][0] + ',' + MODES[k][1] + ')';
@@ -492,7 +611,7 @@ function soundOn(L, fadeIn) {
   if (!ac || !nodes || L.osc) return;
   const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
   o.setPeriodicWave(wave());
-  o.frequency.value = degFreq(L.deg);
+  o.frequency.value = layerFreq(L);
   o.detune.value = S.intonation === 'just' ? 0 : (L.det || 0) * 7;
   g.gain.setValueAtTime(0, t);
   g.gain.linearRampToValueAtTime(L.gain, t + Math.max(0.05, fadeIn));
@@ -554,13 +673,18 @@ function start() {
   else if (ac.state === 'suspended') ac.resume().catch(() => {});
   running = true; started = true;
   const t = now();
-  V.forEach((v, i) => {
+  if (mode === 'voices') V.forEach((v, i) => {
     if (!v.on) return;
     const live = liveOf('voice', 'v', i);
     if (live.length) live.forEach(L => soundOn(L, 2.5));
     else addLayer({kind: 'voice', v: i, deg: v.deg, gain: v.gain}, 3);
     v.next = t + v.off / S.pace;
   });
+  else {
+    const live = layers.filter(L => L.kind === 'solo' && L.tOff == null);
+    if (live.length) live.forEach(L => soundOn(L, 1.5));
+    else modeLayers(1.5);
+  }
   updateTransport(); wake();
 }
 function stop() {
@@ -579,7 +703,7 @@ function toggleVoice(i) {
   if (!v.on) liveOf('voice', 'v', i).forEach(L => release(L, 3));
   else {
     v.deg = freeDeg(i);
-    if (running || !started) {
+    if (mode === 'voices' && (running || !started)) {
       addLayer({kind: 'voice', v: i, deg: v.deg, gain: v.gain}, running ? 3 : 1.2);
       v.next = running ? now() + v.per * 0.5 / S.pace : Infinity;
     }
@@ -607,20 +731,20 @@ function retune() {
       const fp = L.osc.frequency;
       fp.cancelScheduledValues(at);
       fp.setValueAtTime(fp.value, at);
-      fp.exponentialRampToValueAtTime(degFreq(L.deg), at + 1.5);
+      fp.exponentialRampToValueAtTime(layerFreq(L), at + 1.5);
       L.osc.detune.setTargetAtTime(S.intonation === 'just' ? 0 : (L.det || 0) * 7, at, 0.3);
     });
   }
-  renderVoices(); renderKeys(); renderTuning();
+  renderVoices(); renderKeys(); renderTuning(); renderMode();
 }
 function applyHold() {
   const v = V[0];
   if (S.holdDrone) {
     if (v.deg !== 0) {
-      if (v.on && (running || !started)) change(0, 0);
+      if (v.on && mode === 'voices' && (running || !started)) change(0, 0);
       else v.deg = 0;
     }
-  } else if (running && v.on) v.next = now() + v.per * 0.5 / S.pace;
+  } else if (running && mode === 'voices' && v.on) v.next = now() + v.per * 0.5 / S.pace;
   renderVoices(); renderTuning();
 }
 const octWords = n => n === 1 ? 'an octave' : n === 2 ? 'two octaves' : n === 3 ? 'three octaves' : n + ' octaves';
@@ -640,7 +764,8 @@ function tuningHint() {
       parts.push(s + '.');
     }
   }
-  if (!sc.iv) parts.push('Plate resonances already use whole-number ratios, so intonation has no effect.');
+  if (S.scale === 'plate') parts.push('Plate resonances already use whole-number ratios, so intonation has no effect.');
+  else if (S.scale === 'riemann') parts.push('Riemann zeros have their own fixed spacing, so intonation has no effect. The starting pitch is an artistic choice.');
   else if (S.intonation === 'just') parts.push('Intervals use whole-number ratios, so held notes blend without a slow wobble.');
   if (S.holdDrone) parts.push('The drone stays on ' + hz(degFreq(0)) + '.');
   $('#tuneHint').textContent = parts.join(' ');
@@ -653,7 +778,7 @@ function retimbre() {
 /* scheduler runs on a timer so note changes continue if frames slow down */
 setInterval(() => {
   const t = now();
-  if (running) V.forEach((v, i) => {
+  if (running && mode === 'voices') V.forEach((v, i) => {
     if (i === 0 && S.holdDrone) return;
     if (v.on && t >= v.next) { change(i); v.next = t + (v.per / S.pace) * (0.8 + 0.4 * Math.random()); }
   });
@@ -688,7 +813,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec2 u_res;
-uniform float u_zoom, u_rot, u_line, u_glass, u_fade, u_sym, u_grain;
+uniform float u_zoom, u_rot, u_line, u_glass, u_fade, u_sym, u_grain, u_sand;
 uniform vec3 u_amb;
 uniform int u_n;
 uniform vec4 u_a[12];
@@ -725,19 +850,28 @@ void main(){
   for (int i = 0; i < 12; i++) { if (i >= u_n) break; sw += u_a[i].w; }
   float k = u_glass * 0.95 / max(1.0, sqrt(sw));
   float fs[12];
+  float en = 0.0;
   for (int i = 0; i < 12; i++) {
     if (i >= u_n) break;
     vec4 A = u_a[i]; vec4 B = u_b[i];
     float f = 0.5 * (cos(A.y * PI * p.x) * cos(A.x * PI * p.y) + A.z * cos(A.x * PI * p.x) * cos(A.y * PI * p.y));
     fs[i] = f;
+    en += A.w * f * f;
     float x = f * B.w;
     col += B.rgb * (A.w * k * (0.16 * abs(f) + 0.75 * max(x, 0.0)));
   }
   for (int i = 0; i < 12; i++) {
-    if (i >= u_n) break;
+    if (i >= u_n || u_sand > 0.5) break;
     float f = fs[i];
     float l = u_a[i].w * exp(-f * f / u_line) * g * 0.92;
     col = mix(col, u_d[i].rgb, clamp(l, 0.0, 1.0));
+  }
+  if (u_sand > 0.5) {
+    /* one sand for every note: it rests only where the summed movement of all the notes is small */
+    float core = exp(-en / u_line);
+    float haze = exp(-en / (u_line * 16.0));
+    float l = min(1.0, sw) * g * (0.92 * core + 0.26 * haze);
+    col = mix(col, vec3(0.93, 0.86, 0.72), clamp(l, 0.0, 1.0));
   }
   float d = length(c);
   vec3 bg = vec3(0.040, 0.037, 0.055) * (1.0 - 0.35 * d) + u_amb * (1.0 - smoothstep(0.2, 0.95, d));
@@ -769,7 +903,7 @@ function initGL() {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   U = {};
-  ['res','zoom','rot','line','glass','fade','sym','grain','amb','n','a','b','d'].forEach(k => { U[k] = gl.getUniformLocation(prog, 'u_' + k); });
+  ['res','zoom','rot','line','glass','fade','sym','grain','sand','amb','n','a','b','d'].forEach(k => { U[k] = gl.getUniformLocation(prog, 'u_' + k); });
   $('#noGL').hidden = true;
   glOK = true;
 }
@@ -788,6 +922,7 @@ function draw(n, amb, fade) {
   gl.uniform1f(U.glass, S.glass);
   gl.uniform1f(U.fade, fade);
   gl.uniform1f(U.sym, PLATES[S.plate].sym);
+  gl.uniform1f(U.sand, S.sand ? 1 : 0);
   gl.uniform1f(U.grain, Math.min(canvas.width, canvas.height) * S.zoom * 0.55);
   gl.uniform3f(U.amb, amb[0], amb[1], amb[2]);
   gl.uniform1i(U.n, n);
@@ -829,11 +964,12 @@ function frame() {
   lastT = t;
   rot += dt * S.rotation * Math.PI / 180 / 60;
   layers = layers.filter(L => !(L.tOff != null && t > L.tOff + L.tout + 0.05));
+  if (mode === 'primes') primesTick(t, dt);
   const act = [];
   for (const L of layers) {
-    const d = L.kind === 'voice' ? V[L.v] : PLAYER;
+    const d = L.kind === 'voice' || L.kind === 'hit' ? V[L.v] : PLAYER;
     L.phi += dt * d.om * S.shimmer;
-    const w = layerWeight(L, t);
+    const w = layerWeight(L, t) * (L.amp || 1);
     if (w > 0.002) act.push([L, w, d]);
   }
   if (act.length > 12) { act.sort((a, b) => b[1] - a[1]); act.length = 12; }
@@ -847,7 +983,8 @@ function frame() {
   }
   const ak = sw > 0 ? 0.06 * Math.min(1, sw) / sw : 0;
   draw(act.length, [ar * ak, ag * ak, ab * ak], fadeValue(t));
-  if (t - uiT > 0.25) { uiT = t; updateHUD(); if (recording) updateRecTime(t); }
+  if (mode === 'primes') drawStrip(t);
+  if (t - uiT > 0.25) { uiT = t; updateHUD(); refreshHelp(); if (mode === 'primes') renderPrimes(); if (recording) updateRecTime(t); }
   requestAnimationFrame(frame);
 }
 
@@ -864,6 +1001,7 @@ const vrows = V.map((v, i) => {
   ci.addEventListener('input', () => setColor(i, ci.value));
   row.querySelector('.vname').textContent = v.name;
   row.querySelector('.sw').addEventListener('click', () => toggleVoice(i));
+  row.dataset.help = 'voice:' + i;
   $('#voices').appendChild(row);
   return row;
 });
@@ -902,6 +1040,7 @@ const kbtns = KEY_DEG.map((d, k) => {
   b.type = 'button'; b.className = 'key';
   b.innerHTML = '<small>' + (k + 1) + '</small><span></span>';
   b.addEventListener('click', () => toggleKey(k));
+  b.dataset.help = 'key:' + k;
   $('#keys').appendChild(b);
   return b;
 });
@@ -919,9 +1058,9 @@ function updateHUD() {
   hudEl.hidden = !S.readout;
   if (!S.readout) return;
   const live = layers.filter(L => L.tOff == null).sort((a, b) =>
-    (a.kind === b.kind ? 0 : (a.kind === 'voice' ? -1 : 1)) || (a.kind === 'voice' ? a.v - b.v : a.key - b.key));
+    (a.kind === b.kind ? 0 : (a.kind === 'voice' ? -1 : 1)) || (a.kind === 'voice' ? a.v - b.v : (a.key || 0) - (b.key || 0)));
   const html = live.map(L => {
-    const d = L.kind === 'voice' ? V[L.v] : PLAYER, f = degFreq(L.deg);
+    const d = L.kind === 'voice' ? V[L.v] : PLAYER, f = layerFreq(L);
     return '<div class="hud-row"><i style="background:' + d.fill + '"></i><span>' + noteName(f) + '</span><span class="m">' + hz(f) + ' · ' + modeLbl(L.deg) + '</span></div>';
   }).join('');
   if (html !== hudLast) { hudEl.innerHTML = html; hudLast = html; }
@@ -940,10 +1079,12 @@ function toast(msg) {
 }
 
 /* ---------- controls ---------- */
+const syncers = [];
 function bindSelect(sel, key, opts, cast, onChange) {
   const el = $(sel);
   if (opts) el.innerHTML = Object.keys(opts).map(k => '<option value="' + k + '">' + opts[k].label + '</option>').join('');
   el.value = String(S[key]);
+  syncers.push(() => { el.value = String(S[key]); });
   el.addEventListener('change', () => { S[key] = cast ? cast(el.value) : el.value; persist(); if (onChange) onChange(); });
   return el;
 }
@@ -952,6 +1093,7 @@ function bindRange(sel, key, fmt, onChange) {
   el.value = String(S[key]);
   const show = () => { out.textContent = fmt(+el.value); };
   show();
+  syncers.push(() => { el.value = String(S[key]); show(); });
   el.addEventListener('input', () => { S[key] = +el.value; show(); persist(); if (onChange) onChange(); });
   return el;
 }
@@ -989,13 +1131,13 @@ const holdChk = $('#holdChk');
 holdChk.checked = S.holdDrone;
 holdChk.addEventListener('change', () => { S.holdDrone = holdChk.checked; persist(); applyHold(); });
 function renderTuning() {
-  const f = S.tuning === 'freq', plate = !SCALES[S.scale].iv;
+  const f = S.tuning === 'freq', fixed = !!SCALES[S.scale].ratios;
   $('#rootRow').hidden = f;
   $('#freqRow').hidden = !f;
   $('#chipRow').hidden = !f;
   if (!f) freqErr.hidden = true;
   chipEls.forEach((b, i) => b.setAttribute('aria-pressed', String(f && SOLF[i] === S.freq)));
-  document.querySelectorAll('input[name=inton]').forEach(r => { r.disabled = plate; });
+  document.querySelectorAll('input[name=inton]').forEach(r => { r.disabled = fixed; });
   tuningHint();
 }
 bindSelect('#toneSel', 'timbre', TIMBRES, null, retimbre);
@@ -1021,6 +1163,462 @@ document.querySelectorAll('input[name=fps]').forEach(r => {
 const fadeChk = $('#fadeChk');
 fadeChk.checked = S.fade;
 fadeChk.addEventListener('change', () => { S.fade = fadeChk.checked; persist(); });
+
+/* ---------- settings as a whole: presets, share links, reset ---------- */
+const rail = $('#rail');
+const sandChk = $('#sandChk');
+sandChk.checked = S.sand;
+sandChk.addEventListener('change', () => { S.sand = sandChk.checked; persist(); });
+const zerosEl = $('#zeros'), zerosOut = $('#zerosOut');
+const showZeros = () => { zerosOut.textContent = S.zeros.toLocaleString('en-US'); };
+zerosEl.value = String(ZSTOPS.indexOf(S.zeros)); showZeros();
+let zerosT = 0;
+zerosEl.addEventListener('input', () => {
+  S.zeros = ZSTOPS[+zerosEl.value] || DEF.zeros; showZeros(); persist();
+  clearTimeout(zerosT); zerosT = setTimeout(primesRecompute, 120);
+});
+function syncMisc() {
+  freqIn.value = String(S.freq); freqValid();
+  document.querySelectorAll('input[name=inton]').forEach(r => { r.checked = r.value === S.intonation; });
+  document.querySelectorAll('input[name=fps]').forEach(r => { r.checked = Number(r.value) === S.fps; });
+  holdChk.checked = S.holdDrone; readoutChk.checked = S.readout; fadeChk.checked = S.fade; sandChk.checked = S.sand;
+  zerosEl.value = String(ZSTOPS.indexOf(S.zeros)); showZeros();
+  S.colors.forEach((c, i) => { (i < 4 ? vrows[i].querySelector('input[type=color]') : playColor).value = c.toLowerCase(); });
+}
+/* takes a whole or partial settings object, makes it the current setup and brings every control in line */
+function applySettings(o) {
+  const wantV = (o.voices || S.voices).slice(), wantC = (o.colors || S.colors).slice();
+  for (const k in o) if (k in DEF && k !== 'voices' && k !== 'colors' && typeof o[k] === typeof DEF[k]) S[k] = o[k];
+  sanitize();
+  wantC.forEach((c, i) => setColor(i, c));
+  wantV.forEach((on, i) => { if (V[i].on !== !!on) toggleVoice(i); });
+  syncers.forEach(f => f()); syncMisc();
+  retimbre(); retune(); applyHold(); layout(); updateEstimate(); updateHUD();
+  if (mode === 'primes') primesRecompute();
+  persist();
+}
+function usePreset(id) {
+  const p = PRESETS[id], s = Object.assign(settingsBase(), p.s);
+  if (reduceMotion) { s.shimmer = DEF.shimmer; s.rotation = 0; }
+  applySettings(s);
+  setMode(p.mode || 'voices', false);
+  if (!running) start();
+  toast(p.label + ' loaded.');
+}
+Object.keys(PRESETS).forEach(id => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = PRESETS[id].label;
+  b.dataset.help = 'preset:' + id;
+  b.addEventListener('click', () => usePreset(id));
+  $('#presets').appendChild(b);
+});
+$('#resetBtn').addEventListener('click', () => {
+  applySettings(settingsBase());
+  setMode('voices', false);
+  toast('Everything is back to the starting setup.');
+});
+function shareURL() {
+  const p = new URLSearchParams();
+  SHARE_KEYS.forEach(k => { if (S[k] !== DEF[k]) p.set(k, String(S[k])); });
+  if (S.voices.some(v => !v)) p.set('voices', S.voices.map(v => v ? 1 : 0).join(''));
+  if (S.colors.some((c, i) => c.toLowerCase() !== DEF.colors[i].toLowerCase())) p.set('colors', S.colors.map(c => c.slice(1).toLowerCase()).join('-'));
+  if (mode !== 'voices') p.set('mode', mode);
+  if (mode === 'explore') p.set('pattern', String(exK + 1));
+  const q = p.toString();
+  return location.href.split('#')[0] + (q ? '#' + q : '');
+}
+$('#shareBtn').addEventListener('click', async () => {
+  const url = shareURL(), out = $('#shareOut');
+  out.value = url; out.hidden = false;
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; }
+  catch (e) { try { out.focus(); out.select(); ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+  toast(ok ? 'Link copied. Anyone who opens it gets this setup.' : 'Copy the link from the box under the button.');
+});
+function clearShareHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+window.addEventListener('hashchange', () => {
+  let sh = null;
+  try { sh = readShare(location.hash); } catch (e) {}
+  if (!sh) return;
+  applySettings(Object.assign(settingsBase(), sh.s));
+  exK = sh.pattern;
+  if (sh.mode === mode && mode === 'explore') goPattern(exK); else setMode(sh.mode, false);
+  clearShareHash(); toast('Opened a shared setup.');
+});
+
+/* ---------- modes: Music (the four voices), Patterns (one at a time), Primes ---------- */
+const SOLO_GAIN = .075;
+function modeLayers(fadeIn) {
+  if (mode === 'voices') V.forEach((v, i) => { if (v.on) addLayer({kind: 'voice', v: i, deg: v.deg, gain: v.gain}, fadeIn); });
+  else if (mode === 'explore') addLayer({kind: 'solo', deg: exK, gain: SOLO_GAIN}, fadeIn);
+  else addLayer({kind: 'solo', deg: 0, zero: true, gain: .04}, fadeIn);
+}
+function setMode(m, autoStart) {
+  if (m !== 'explore' && m !== 'primes') m = 'voices';
+  if (m === mode) { renderMode(); return; }
+  layers.forEach(L => { if (L.tOff == null && L.kind !== 'play') release(L, 1.5); });
+  V.forEach(v => { v.next = Infinity; });
+  mode = m;
+  if (m === 'primes') primesEnter();
+  if (autoStart && !running) start();
+  else if (running || !started) {
+    modeLayers(1.5);
+    if (m === 'voices' && running) { const t = now(); V.forEach(v => { if (v.on) v.next = t + v.off / S.pace; }); }
+  }
+  renderMode(); renderVoices(); showHelp('');
+}
+function goPattern(k) {
+  exK = ((k % 16) + 16) % 16;
+  if (mode === 'explore') {
+    layers.forEach(L => { if (L.kind === 'solo' && L.tOff == null) release(L, 1.2); });
+    if (running) addLayer({kind: 'solo', deg: exK, gain: SOLO_GAIN}, 1.2);
+    else start();
+  }
+  renderMode();
+}
+const strip = $('#strip'), sctx = strip.getContext('2d');
+function renderMode() {
+  rail.dataset.mode = mode;
+  document.querySelectorAll('input[name=mode]').forEach(r => { r.checked = r.value === mode; });
+  $('#exBox').hidden = mode !== 'explore';
+  $('#prBox').hidden = mode !== 'primes';
+  strip.hidden = mode !== 'primes';
+  frameEl.classList.toggle('has-strip', mode === 'primes');
+  $('#modeHint').textContent = mode === 'explore' ? 'The four voices pause while you step through the patterns. Use the arrows here or the ← and → keys.'
+    : mode === 'primes' ? 'The four voices pause in this mode. Pace sets the counting speed and Tone sets the sound of the strikes.'
+    : 'Music plays the four drifting voices. Patterns and Primes are for exploring the science.';
+  if (mode === 'explore') { const f = degFreq(exK); $('#exLbl').textContent = (exK + 1) + ' of 16 · ' + modeLbl(exK) + ' · ' + noteName(f, false) + ', ' + hz(f); }
+  if (mode === 'primes') renderPrimes();
+  refreshHelp();
+}
+document.querySelectorAll('input[name=mode]').forEach(r => {
+  r.addEventListener('change', () => { if (r.checked) setMode(r.value, r.value !== 'voices'); });
+});
+$('#exPrev').addEventListener('click', () => goPattern(exK - 1));
+$('#exNext').addEventListener('click', () => goPattern(exK + 1));
+
+/* ---------- Primes mode: a sum of waves, one per Riemann zero, that peaks at the primes ---------- */
+/* Riemann-Siegel Z function: real on the critical line, and it changes sign at each zero */
+function rsZ(t) {
+  const th = t / 2 * Math.log(t / (2 * Math.PI)) - t / 2 - Math.PI / 8 + 1 / (48 * t);
+  const a = Math.sqrt(t / (2 * Math.PI)), N = Math.floor(a), p = a - N;
+  let s = 0;
+  for (let n = 1; n <= N; n++) s += Math.cos(th - t * Math.log(n)) / Math.sqrt(n);
+  const c = Math.cos(2 * Math.PI * p);
+  const r = Math.abs(c) > 1e-6 ? Math.cos(2 * Math.PI * (p * p - p - 1 / 16)) / c : 0.5;
+  return 2 * s + (N % 2 ? 1 : -1) * Math.pow(2 * Math.PI / t, 0.25) * r;
+}
+/* the first 16 zeros come from the table; the rest are found here by watching Z change sign */
+let zerosAll = null;
+function computeZeros() {
+  const z = ZEROS.slice(), h = 0.02;
+  let t = 68, f = rsZ(t);
+  while (z.length < 1000 && t < 1500) {
+    const g = rsZ(t + h);
+    if (f * g < 0) {
+      let a = t, b = t + h, fa = f;
+      for (let i = 0; i < 40; i++) { const m = (a + b) / 2, fm = rsZ(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } }
+      z.push((a + b) / 2);
+    }
+    t += h; f = g;
+  }
+  zerosAll = z;
+}
+/* The wave is sampled evenly in ln x from 1.5 to 100.5. Scaled as below, it reads about 1 at a prime, 1/k at a k-th power of a prime, and about 0 elsewhere. */
+const PX0 = 1.5, PX1 = 100.5, PN = 6400, PU0 = Math.log(PX0), PDU = (Math.log(PX1) - PU0) / (PN - 1), PROM = 0.13;
+let PW = null, peaks = [], prStat = null;
+let px = PX0, pkI = 0, hitN = 0, loopAt = 0, tally = {n: 0, on: 0, last: null, t: 0};
+const hitNums = new Set();
+function primePower(n) {
+  if (n < 2) return null;
+  for (let p = 2; p * p <= n; p++) if (n % p === 0) { let k = 0, m = n; while (m % p === 0) { m /= p; k++; } return m === 1 ? {p, k} : null; }
+  return {p: n, k: 1};
+}
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function numLabel(n) {
+  const q = primePower(n);
+  if (!q) return n + ', which is not a prime or a prime power';
+  return q.k === 1 ? n + ', a prime' : n + ' = ' + q.p + SUP[q.k] + ', a power of the prime ' + q.p;
+}
+const peakHit = pk => { const n = Math.round(pk.x); return Math.abs(pk.x - n) <= 0.2 && !!primePower(n); };
+function computeWave() {
+  const N = Math.min(S.zeros, zerosAll.length), T = zerosAll[N - 1], acc = new Float64Array(PN);
+  for (let j = 0; j < N; j++) {
+    const g = zerosAll[j], w = 2 * Math.exp(-2 * (g / T) * (g / T)), cd = Math.cos(g * PDU), sd = Math.sin(g * PDU);
+    let c = Math.cos(g * PU0), s = Math.sin(g * PU0);
+    for (let i = 0; i < PN; i++) { acc[i] -= w * c; const c2 = c * cd - s * sd; s = s * cd + c * sd; c = c2; }
+  }
+  if (!PW) PW = new Float32Array(PN);
+  const k = Math.sqrt(2 * Math.PI) / (T / 2);
+  for (let i = 0; i < PN; i++) { const u = PU0 + i * PDU, rx = Math.exp(u / 2); PW[i] = (acc[i] + rx) * k * rx / u; }
+  /* a peak counts when it stands clear of the dips on both sides */
+  peaks = [];
+  for (let i = 1; i < PN - 1; i++) {
+    const h = PW[i];
+    if (!(h > PW[i - 1] && h >= PW[i + 1])) continue;
+    let lm = h, rm = h, j;
+    for (j = i - 1; j >= 0 && PW[j] <= h; j--) if (PW[j] < lm) lm = PW[j];
+    for (j = i + 1; j < PN && PW[j] <= h; j++) if (PW[j] < rm) rm = PW[j];
+    const prom = h - Math.max(lm, rm);
+    if (prom < PROM) continue;
+    const den = PW[i - 1] - 2 * h + PW[i + 1], off = den < 0 ? 0.5 * (PW[i - 1] - PW[i + 1]) / den : 0;
+    peaks.push({x: Math.exp(PU0 + (i + off) * PDU), h: prom});
+  }
+  const got = new Set();
+  let on = 0, total = 0;
+  peaks.forEach(pk => { if (peakHit(pk)) { on++; got.add(Math.round(pk.x)); } });
+  for (let n = 2; n <= 100; n++) if (primePower(n)) total++;
+  prStat = {n: peaks.length, on, got: got.size, total};
+}
+function primesReset() {
+  px = PX0; pkI = 0; hitN = 0; loopAt = 0;
+  tally = {n: 0, on: 0, last: null, t: 0};
+  hitNums.clear();
+}
+function primesEnter() {
+  if (!zerosAll) computeZeros();
+  computeWave(); primesReset();
+}
+function primesRecompute() {
+  if (!zerosAll || mode !== 'primes') return;
+  computeWave(); primesReset(); renderPrimes(); refreshHelp();
+}
+/* each peak rings one of the 16 zero notes, climbing and falling, and lights that note's pattern */
+function strike(pk) {
+  const n = Math.round(pk.x), near = Math.abs(pk.x - n) <= 0.2, on = near && !!primePower(n), t = now();
+  tally.n++; if (on) { tally.on++; hitNums.add(n); }
+  tally.last = {x: pk.x, n, near}; tally.t = t;
+  const i = hitN++ % 30, deg = i < 16 ? i : 30 - i, amp = clamp(pk.h, .3, 1), ring = 2.8;
+  layers.push({kind: 'hit', v: Math.min(3, deg >> 2), deg, zero: true, amp, gain: 0, t0: t, tin: reduceMotion ? .5 : .08,
+    tOff: t + (reduceMotion ? .5 : .12), tout: ring, phi: 0, det: 0, osc: null, g: null});
+  if (ac && nodes && running) {
+    const at = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.setPeriodicWave(wave());
+    o.frequency.value = zeroFreq(deg);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(.11 * amp, at + .012);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + ring);
+    o.connect(g); g.connect(nodes.bus);
+    o.start(at); o.stop(at + ring + 0.05);
+  }
+}
+function primesTick(t, dt) {
+  if (!running || !PW) return;
+  if (loopAt) { if (t >= loopAt) primesReset(); return; }
+  px += dt * 0.9 * S.pace;
+  while (pkI < peaks.length && peaks[pkI].x <= px) strike(peaks[pkI++]);
+  if (px >= PX1 - 0.4) loopAt = t + 5;
+}
+const zerosWord = () => S.zeros === 1 ? 'one Riemann zero' : S.zeros.toLocaleString('en-US') + ' Riemann zeros';
+function primesLive() {
+  if (!PW) return '';
+  if (!running) return started ? 'Stopped. Press Start to carry on counting.' : 'Press Start to begin counting.';
+  const L = tally.last;
+  let s = 'Now at ' + (loopAt ? '100' : px.toFixed(1)) + '. ';
+  if (L) s += 'Last peak: ' + (L.near ? numLabel(L.n) : 'at ' + L.x.toFixed(1) + ', not on a whole number') + '. ';
+  return s + tally.n + (tally.n === 1 ? ' peak' : ' peaks') + ' so far, ' + tally.on + ' on primes or their powers.';
+}
+function primesSummary() {
+  if (!prStat) return '';
+  const p = prStat;
+  if (!p.n) return 'From 2 to 100, the wave from ' + zerosWord() + ' has no clear peaks. It is still a smooth wave.';
+  return 'From 2 to 100, the wave from ' + zerosWord() + ' has ' + p.n + (p.n === 1 ? ' clear peak. ' : ' clear peaks. ') +
+    p.on + (p.on === 1 ? ' lands' : ' land') + ' on a prime or prime power, and it finds ' + p.got + ' of the ' + p.total + ' that exist.';
+}
+function renderPrimes() {
+  $('#prLive').textContent = primesLive();
+  $('#prSum').textContent = primesSummary();
+}
+/* the strip under the pattern: the wave around the marker, with the whole numbers along the bottom */
+let stripVals = new Float32Array(0);
+function drawStrip(t) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), cw = strip.clientWidth, ch = strip.clientHeight;
+  if (!cw || !ch || !PW) return;
+  const w = Math.round(cw * dpr), h = Math.round(ch * dpr), c = sctx;
+  if (strip.width !== w) strip.width = w;
+  if (strip.height !== h) strip.height = h;
+  c.clearRect(0, 0, w, h);
+  const bg = c.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, 'rgba(11,10,16,0)'); bg.addColorStop(0.28, 'rgba(11,10,16,.76)'); bg.addColorStop(1, 'rgba(11,10,16,.9)');
+  c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  const span = cw < 520 ? 8 : 13, xa = px - span * 0.68, xb = xa + span, X = x => (x - xa) / span * w;
+  const yTop = h * 0.44, yBase = h - 24 * dpr, y0 = yBase - (yBase - yTop) * 0.14, cols = Math.max(2, Math.round(cw));
+  if (stripVals.length !== cols + 1) stripVals = new Float32Array(cols + 1);
+  let vmax = 1.1;
+  for (let j = 0; j <= cols; j++) {
+    const x1 = xa + span * j / cols, x2 = xa + span * (j + 1) / cols;
+    if (x2 <= PX0 || x1 >= PX1) { stripVals[j] = NaN; continue; }
+    const i1 = Math.max(0, Math.floor((Math.log(Math.max(x1, PX0)) - PU0) / PDU)), i2 = Math.min(PN - 1, Math.ceil((Math.log(Math.min(x2, PX1)) - PU0) / PDU));
+    let m = -1e9;
+    for (let i = i1; i <= i2; i++) if (PW[i] > m) m = PW[i];
+    stripVals[j] = m; if (m > vmax) vmax = m;
+  }
+  const sc = (y0 - yTop) / vmax, Y = v => y0 - Math.max(v, -0.15 * vmax) * sc, cx = X(px);
+  c.fillStyle = 'rgba(236,229,216,.13)'; c.fillRect(0, y0, w, dpr);
+  const path = new Path2D();
+  let pen = false;
+  for (let j = 0; j <= cols; j++) {
+    const v = stripVals[j];
+    if (v !== v) { pen = false; continue; }
+    const x = (j + 0.5) / cols * w, y = Y(v);
+    if (pen) path.lineTo(x, y); else { path.moveTo(x, y); pen = true; }
+  }
+  c.lineWidth = 1.6 * dpr; c.lineJoin = 'round';
+  c.save(); c.beginPath(); c.rect(0, 0, cx, h); c.clip(); c.strokeStyle = '#E6D3AE'; c.stroke(path); c.restore();
+  c.save(); c.beginPath(); c.rect(cx, 0, w - cx, h); c.clip(); c.strokeStyle = 'rgba(230,211,174,.36)'; c.stroke(path); c.restore();
+  const mono = '"IBM Plex Mono",ui-monospace,Menlo,monospace';
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  for (let n = Math.max(2, Math.ceil(xa)); n <= Math.min(100, Math.floor(xb)); n++) {
+    const x = X(n), hit = hitNums.has(n), fresh = hit && tally.last && tally.last.n === n && t - tally.t < 0.8;
+    c.fillStyle = hit ? '#F0E1C2' : n <= px ? 'rgba(163,157,176,.8)' : 'rgba(163,157,176,.42)';
+    c.fillRect(x - dpr / 2, yBase, dpr, 4 * dpr);
+    c.font = (hit ? '500 ' : '') + ((fresh ? 14 : 11) * dpr) + 'px ' + mono;
+    c.fillText(String(n), x, h - 6 * dpr);
+  }
+  c.fillStyle = 'rgba(240,225,194,.85)'; c.fillRect(cx - dpr / 2, yTop - 4 * dpr, dpr, yBase - yTop + 8 * dpr);
+  c.font = (11 * dpr) + 'px ' + mono;
+  c.fillStyle = 'rgba(236,229,216,.82)';
+  c.textAlign = 'left'; c.fillText('Sum of ' + zerosWord(), 12 * dpr, yTop - 12 * dpr);
+  if (cw >= 420 && tally.n) { c.textAlign = 'right'; c.fillText(tally.on + ' of ' + tally.n + ' peaks on primes or their powers', w - 12 * dpr, yTop - 12 * dpr); }
+}
+
+/* ---------- the About box: a fixed space that explains whatever was last pointed at, focused or changed ---------- */
+const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times';
+const VOICE_WORD = ['the lowest and slowest voice', 'the second voice, a little higher and quicker', 'the third voice, higher and quicker again', 'the highest and quickest voice'];
+const SCALE_HELP = {
+  'minor-penta': 'Minor pentatonic has five notes in each octave and a gentle, inward feel. None of its notes clash, so wherever the voices drift it sounds settled.',
+  'major-penta': 'Major pentatonic has five notes in each octave and an open, bright, peaceful feel. None of its notes clash.',
+  'dorian': 'Dorian has seven notes in each octave. It is a minor scale with one brighter note, so it sounds thoughtful with a little more movement. Now and then two neighboring notes rub.',
+  'lydian': 'Lydian has seven notes in each octave. It is a major scale with one raised note, which gives it a dreamy, floating feel.',
+  'hirajoshi': 'Hirajōshi is a Japanese five-note scale with two very small steps. It sounds spare and slightly melancholy.',
+  'plate': 'Plate resonances plays each pattern at the pitch it would really ring at on an ideal square plate, which rises with m² + n². This is the physics rather than a musical scale, so it sounds otherworldly.',
+  'riemann': 'Riemann zeros spaces the notes like the first 16 Riemann zeros, numbers deeply tied to the primes. The spacing is real mathematics. The starting pitch and the patterns are artistic choices. It sounds tense and some notes clash. To hear the link to the primes, set Mode to Primes.'
+};
+const TONE_HELP = {
+  organ: 'Soft organ is a pure tone with a few quiet overtones on top. Smooth and full.',
+  sine: 'Pure sine is a single tone with no overtones at all. It is the cleanest way to hear the difference between tunings.',
+  hollow: 'Hollow has only the odd overtones, like a clarinet or a blown bottle.',
+  reed: 'Warm reed has many overtones, softened so it stays warm. It is the richest tone, and the one where clashing notes stand out most.'
+};
+const TUNE_HELP = {
+  a440: 'Standard tuning is what almost all modern music uses: the A above middle C vibrates 440 times a second.',
+  a432: 'A = 432 Hz sits about a third of a semitone below standard pitch, so everything sounds slightly deeper. It is a popular alternative. Whether it feels different is a matter of taste.',
+  freq: 'Built on a frequency makes any number you type, from 20 to 2,000 Hz, the home note of the scale. The number is moved down by whole octaves to sit in the drone’s range, and the hint under the tuning controls says where the exact frequency is played.'
+};
+function nowText() {
+  const tip = ' Point at any control, or tap it, and this box explains it.';
+  if (!started) return 'Press Start to hear the pattern.' + tip;
+  if (!running) return 'Stopped. Press Start to carry on.' + tip;
+  const parts = V.filter(v => v.on).map(v => v.name + ' on ' + noteName(degFreq(v.deg), false) + ', pattern ' + modeLbl(v.deg));
+  const held = layers.filter(L => L.kind === 'play' && L.tOff == null).length;
+  return (parts.length ? parts.join('. ') + '.' : 'All four voices are switched off.') +
+    (held ? ' You are holding ' + (held === 1 ? 'one note.' : held + ' notes.') : '') +
+    ' Each one draws its own pattern in its own color.' + tip;
+}
+function patternText() {
+  const m = MODES[exK][0], n = MODES[exK][1], s = MODES[exK][2], f = degFreq(exK), r = (m * m + n * n) / 5;
+  /* the main diagonal is still when the copy is subtracted; the other one when the two halves cancel there */
+  const diag = (s < 0 ? 1 : 0) + ((m % 2 ? -1 : 1) + s * (n % 2 ? -1 : 1) === 0 ? 1 : 0);
+  return 'It ripples ' + times(m) + ' one way and ' + times(n) + ' the other, blended with a quarter-turned copy of itself (' + (s > 0 ? 'added' : 'subtracted') + ' here). ' +
+    ['With these numbers neither diagonal stays still.', 'That leaves a still line along one diagonal.', 'That leaves still lines along both diagonals.'][diag] +
+    (exK === 0 ? ' It is the simplest pattern here, so on a real plate it has the lowest pitch.' : ' On a real plate it rings at ' + (Math.round(r * 100) / 100) + ' times the pitch of pattern 1: more ripples need a higher pitch.') +
+    (S.scale === 'plate' ? ' That is the pitch you hear now, ' + noteName(f) + ', ' + hz(f) + '.' : ' You hear it at ' + noteName(f) + ', ' + hz(f) + '. The Plate resonances scale plays its real pitch.') +
+    (PLATES[S.plate].sym ? ' Choose Square plate to see it unfolded.' : '');
+}
+function primesText() {
+  return 'The line on the stage adds up ' + (S.zeros === 1 ? 'one wave, from the first Riemann zero' : S.zeros.toLocaleString('en-US') + ' waves, one for each Riemann zero') +
+    ', while a marker counts up from 2. Nobody told the wave what a prime is. With enough zeros it jumps exactly at the primes and, more gently, at their powers such as 4, 8 and 9. Each jump strikes a note and lights a pattern. The wave is real mathematics. The notes, patterns and counting speed are artistic choices.';
+}
+const HELP = {
+  idle: {t: () => mode === 'explore' ? 'Pattern ' + (exK + 1) + ' of 16: ' + modeLbl(exK) : mode === 'primes' ? 'Hear the primes' : 'Playing now',
+    b: () => mode === 'explore' ? patternText() : mode === 'primes' ? primesText() : nowText()},
+  start: {t: 'Start and stop', b: 'Starts or stops the sound. Browsers only allow sound after you click something, which is why nothing plays until you do. Stopping lets every note fade out over a few seconds. Shortcut: the Space bar.'},
+  panel: {t: 'Hide controls', b: 'Hides this panel for a clean, full view of the pattern. Press H, or the Show controls button, to bring it back.'},
+  fs: {t: 'Full screen', b: 'Fills the whole screen with Nodal Glass. Press F or Esc to leave. Together with Hide controls it leaves nothing but the pattern.'},
+  preset: {t: id => 'Preset: ' + PRESETS[id].label, b: id => PRESETS[id].help + ' One tap sets everything up and starts the sound. Your volume and recording settings are left alone.'},
+  share: {t: 'Copy share link', b: 'Copies a link that holds your current sound, tuning, colors, visuals and mode. Anyone who opens it gets the same setup. The link holds settings only, so nothing you play or record is uploaded anywhere.'},
+  reset: {t: 'Reset all', b: 'Puts every sound, tuning, color and visual setting back to how it was when you first opened Nodal Glass, and returns to Music mode. Volume and recording settings are left alone.'},
+  mode: {t: 'Mode', b: 'Music plays the four drifting voices. Patterns steps through the 16 plate patterns one at a time, each with its sound and an explanation here. Primes adds up waves from the Riemann zeros and strikes a note wherever the sum jumps, which happens at the prime numbers. The four voices pause in Patterns and Primes.'},
+  explore: {t: () => 'Pattern ' + (exK + 1) + ' of 16: ' + modeLbl(exK), b: patternText},
+  primes: {t: 'Hear the primes', b: primesText},
+  zeros: {t: 'Zeros in the sum', b: 'How many Riemann zeros are added together, one wave each. One zero gives a single smooth wave that only hints at the first few primes. Ten give bumps. A few hundred give a flat line that jumps right at the primes and their powers. Slide it down and back up to hear the rhythm blur and sharpen.'},
+  voice: {t: i => V[i].name + ' voice', b: i => {
+    const v = V[i], f = degFreq(v.deg);
+    return v.name + ' is ' + VOICE_WORD[i] + '. It drifts to a nearby note about every ' + Math.round(v.per / S.pace) + ' seconds. ' +
+      (v.on ? 'Right now it is on ' + noteName(f) + ', ' + hz(f) + ', drawing pattern ' + modeLbl(v.deg) + '.' : 'It is switched off.') +
+      ' The switch turns it on or off and the color dot changes its color. Try switching voices off to see how each one adds its own lines to the picture.';
+  }},
+  resetColors: {t: 'Reset colors', b: 'Puts the four voice colors and the played-note color back to the originals.'},
+  key: {t: k => 'Play-along key ' + (+k + 1), b: k => {
+    const f = degFreq(KEY_DEG[k]);
+    return 'Tap to hold ' + noteName(f) + ', ' + hz(f) + ', and tap again to let it fade. It draws pattern ' + modeLbl(KEY_DEG[k]) + ' on top of the voices, in the played-note color. You can hold up to four at once, and the number keys 1 to 8 work too. The notes follow the scale and tuning you choose.';
+  }},
+  playColor: {t: 'Color for notes you play', b: 'Sets the color of the patterns drawn by the play-along keys, so you can tell your own notes from the four voices.'},
+  scale: {t: () => 'Scale: ' + SCALES[S.scale].label, b: () => 'The scale is the set of notes the voices choose from. ' + SCALE_HELP[S.scale]},
+  tone: {t: () => 'Tone: ' + TIMBRES[S.timbre].label, b: () => 'Tone is the character of each note. ' + TONE_HELP[S.timbre] + ' The tone changes the sound only. The patterns stay the same.'},
+  pace: {t: 'Pace', b: 'How often the voices move to a new note, and how long each note takes to fade into the next. Lower is slower and calmer. In Primes mode it sets the counting speed.'},
+  volume: {t: 'Volume', b: 'The listening level. It also sets the level of any video you record, so check it before a long take.'},
+  reverb: {t: 'Reverb', b: 'Adds a sense of space, like a large quiet room. Higher settings let notes hang in the air and blur into each other.'},
+  tuning: {t: () => 'Reference: ' + TUNINGS[S.tuning].label, b: () => 'The reference decides what the whole instrument is tuned to. ' + TUNE_HELP[S.tuning]},
+  root: {t: 'Key', b: 'The home note the scale is built on. Changing it moves every note up or down together. The mood of the scale stays the same, only higher or lower.'},
+  freq: {t: 'Frequency', b: () => TUNE_HELP.freq},
+  solf: {t: 'The Solfeggio set', b: 'Nine frequencies that are popular in meditation music. Tap one to build the scale on it. They are here because many people enjoy them. Nodal Glass doesn’t claim that any frequency treats or cures anything.'},
+  inton: {t: 'Intonation', b: () => SCALES[S.scale].ratios ? 'This scale has its own fixed note spacing, so intonation has no effect on it.'
+    : 'Equal is the tuning of a piano, where every step is the same size. Just tunes each note to a simple ratio of the key note, such as 3:2. Hold two notes and listen: with Just many pairs blend smoothly, where Equal can have a slow wobble. This is real acoustics, but which one sounds better is up to you. ' + (S.intonation === 'just' ? 'Just' : 'Equal') + ' is on now.'},
+  hold: {t: 'Hold the drone', b: 'Keeps the lowest voice on the home note as a steady anchor while the others wander. Good for meditation, and for hearing how each other note sits against home.'},
+  plate: {t: () => 'Plate: ' + PLATES[S.plate].label, b: () => PLATES[S.plate].sym
+    ? 'A mandala folds the square plate’s pattern like a kaleidoscope, mirroring one slice ' + PLATES[S.plate].sym + ' times around a circle. The pattern inside each slice is real plate physics. The folding is an artistic choice, not a simulation of a round plate.'
+    : 'The plain square plate. This is the closest to Chladni’s real experiment, where sand on a metal plate gathers along the lines that stay still.'},
+  zoom: {t: 'Zoom', b: 'Moves the pattern closer or farther away. Zoom in on a mandala to fill the frame with its center.'},
+  rotation: {t: 'Rotation', b: 'Slowly turns the pattern, in degrees per minute. Set it to 0 to keep it still. A real plate doesn’t turn, so this one is purely for the eye.'},
+  shimmer: {t: 'Shimmer', b: 'How fast the colored panes pulse. The pulse stands for the plate’s back-and-forth movement, slowed from hundreds of times a second to a few seconds so you can see it. Neighboring panes always move in opposite directions.'},
+  glass: {t: 'Glass', b: 'How strongly the moving parts of the plate are colored. At 0 you see only the sand lines, as on a real plate.'},
+  lines: {t: 'Sand lines', b: 'How thick the bright lines are. The lines mark the places that stay still, where sand would gather.'},
+  sand: {t: 'Real sand', b: 'A real plate has only one sand. It can rest only where every sounding note leaves the plate still, so with several notes the lines break up into a few spots and a faint haze. Turn this on to see that, then switch voices off one at a time and watch the lines come back. With it off, each voice keeps its own lines in its own color, which is the artistic part.'},
+  readout: {t: 'Note readout', b: 'Adds a list of the sounding notes, with their frequencies and pattern numbers, in the corner of the stage. It never appears in recordings.'},
+  frame: {t: 'Frame', b: 'The shape and size of the picture, and of any video you record. 1920 × 1080 is standard YouTube HD, and the tall 1080 × 1920 frame is for Shorts.'},
+  fps: {t: 'Frame rate', b: '30 fps is plenty for slow music. 60 fps is extra smooth, but it makes bigger files and needs a faster computer.'},
+  quality: {t: 'Quality', b: 'Standard uses YouTube’s recommended upload bitrate. High makes larger files with a little more detail.'},
+  auto: {t: 'Stop after', b: 'Records for a set time and then stops by itself, so you can leave a long take running.'},
+  fade: {t: 'Fade in and out', b: 'Eases the picture and the sound in over 3 seconds at the start of a recording, and out again at the end.'},
+  rec: {t: 'Record', b: 'Records the pattern and the sound together into one video file. The frame on the stage is exactly what gets recorded. The controls, the note readout and the number strip in Primes mode are left out. Keep this tab in front while recording. Shortcut: R.'}
+};
+[['#playBtn', 'start'], ['#panelBtn', 'panel'], ['#fsBtn', 'fs'], ['#shareBtn', 'share'], ['#resetBtn', 'reset'], ['#modeSeg', 'mode'], ['#exBox', 'explore'], ['#prBox', 'primes'], ['#zeros', 'zeros'],
+  ['#resetColors', 'resetColors'], ['#playSwatch', 'playColor'], ['#scaleSel', 'scale'], ['#toneSel', 'tone'], ['#pace', 'pace'], ['#volume', 'volume'], ['#reverb', 'reverb'],
+  ['#tuneSel', 'tuning'], ['#rootSel', 'root'], ['#freqIn', 'freq'], ['#chipRow', 'solf'], ['#intonEq', 'inton'], ['#holdChk', 'hold'],
+  ['#plateSel', 'plate'], ['#zoom', 'zoom'], ['#rotation', 'rotation'], ['#shimmer', 'shimmer'], ['#glass', 'glass'], ['#lines', 'lines'], ['#sandChk', 'sand'], ['#readoutChk', 'readout'],
+  ['#frameSel', 'frame'], ['#fps30', 'fps'], ['#qualSel', 'quality'], ['#autoSel', 'auto'], ['#fadeChk', 'fade'], ['#recBtn', 'rec']
+].forEach(p => { const el = $(p[0]); if (el) (el.closest('.field, .check, .colorrow') || el).dataset.help = p[1]; });
+const infoEl = $('#info'), infoBtn = $('#infoBtn'), infoTitle = $('#infoTitle'), infoBody = $('#infoBody');
+let helpKey = '', helpShown = '';
+function refreshHelp() {
+  const parts = (helpKey || 'idle').split(':'), h = HELP[parts[0]] || HELP.idle;
+  const t = typeof h.t === 'function' ? h.t(parts[1]) : h.t, b = typeof h.b === 'function' ? h.b(parts[1]) : h.b;
+  if (t + '\n' + b === helpShown) return;
+  const moved = infoTitle.textContent !== t;
+  helpShown = t + '\n' + b;
+  infoTitle.textContent = t; infoBody.textContent = b;
+  if (moved) infoBody.scrollTop = 0;
+}
+function showHelp(key) { helpKey = key || ''; refreshHelp(); }
+const helpOf = el => { const h = el && el.closest ? el.closest('[data-help]') : null; return h ? h.dataset.help : ''; };
+rail.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const k = helpOf(e.target); if (k) showHelp(k); } });
+rail.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showHelp(''); });
+rail.addEventListener('focusin', e => { const k = helpOf(e.target); if (k) showHelp(k); });
+['click', 'change', 'input'].forEach(ev => rail.addEventListener(ev, e => {
+  const k = helpOf(e.target);
+  /* choosing Patterns or Primes shows that mode's own explanation */
+  if (e.target.name === 'mode' && mode !== 'voices') showHelp('');
+  else if (k) showHelp(k); else refreshHelp();
+}));
+stage.addEventListener('click', () => showHelp(''));
+function renderInfo() {
+  infoEl.classList.toggle('min', !S.help);
+  infoBtn.setAttribute('aria-expanded', String(S.help));
+  infoBtn.title = S.help ? 'Hide the explanation' : 'Show the explanation';
+}
+infoBtn.addEventListener('click', () => { S.help = !S.help; persist(); renderInfo(); });
+renderInfo();
 
 $('#playBtn').addEventListener('click', toggleRun);
 $('#startOv').addEventListener('click', start);
@@ -1060,6 +1658,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'h' || e.key === 'H') togglePanel();
   else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
   else if (e.key === 'r' || e.key === 'R') toggleRecording();
+  else if (mode === 'explore' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); goPattern(exK + (e.key === 'ArrowRight' ? 1 : -1)); }
 });
 
 /* ---------- screen wake lock (keeps a long meditation or recording awake) ---------- */
@@ -1200,7 +1799,7 @@ function showResult() {
   const stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes());
   const tuneTag = (S.tuning === 'freq' ? hzNum(S.freq).replace('.', '_') + 'hz-' : S.tuning === 'a432' ? 'a432-' : '') +
     (S.intonation === 'just' && SCALES[S.scale].iv ? 'just-' : '');
-  recName = 'nodal-glass-' + tuneTag + S.scale + '-' + stamp + '.' + ext;
+  recName = 'nodal-glass-' + tuneTag + (mode === 'primes' ? 'primes' : mode === 'explore' ? 'patterns' : S.scale) + '-' + stamp + '.' + ext;
   const f = FRAMES[recFrame];
   const codec = /avc1/.test(recMime) ? 'H.264' : /vp9/.test(recMime) ? 'VP9' : /vp8/.test(recMime) ? 'VP8' : '';
   $('#rFile').textContent = recName;
@@ -1265,13 +1864,12 @@ $('#saveBtn').addEventListener('click', async () => {
 
 /* ---------- boot ---------- */
 if (S.holdDrone) V[0].deg = 0;
-V.forEach((v, i) => {
-  if (!v.on) return;
-  v.deg = freeDeg(i);
-  layers.push({kind: 'voice', v: i, deg: v.deg, gain: v.gain, t0: -1e9, tin: 0, tOff: null, tout: 0, phi: Math.random() * 6.283, det: Math.random() - 0.5, osc: null, g: null});
-});
+V.forEach((v, i) => { if (v.on) v.deg = freeDeg(i); });
+if (mode === 'primes') primesEnter();
+modeLayers(0);
 initGL();
-renderVoices(); renderKeys(); renderTuning(); updateTransport(); updateEstimate(); updateRecUI();
+renderVoices(); renderKeys(); renderTuning(); renderMode(); updateTransport(); updateEstimate(); updateRecUI();
+if (bootShare) { clearShareHash(); toast('Opened a shared setup.'); }
 layout();
 requestAnimationFrame(frame);
 })();

@@ -69,6 +69,24 @@ On phones the pattern sits on top and the controls scroll underneath.
 
 The panel on the right holds every setting. Press **H** to hide it for a clean, full view of the pattern, and **F** for full screen. Your settings are remembered the next time you open the page in the same browser.
 
+### The About box
+
+A box pinned to the bottom of the panel explains whatever you point at, tab to, tap or change: what it does, what to look or listen for, and which parts are real science and which are artistic. When you aren't pointing at anything, it describes what is playing. Press the **About** bar to fold it down to one line, which is how it starts on phones.
+
+### Presets and share links
+
+- **Presets** are one-tap setups: Calm 528 Hz, Classic plate, Cool blues, Real sand, Riemann zeros and Hear the primes. Each one sets everything up and starts the sound. Your volume and recording settings are left alone.
+- **Copy share link** copies a link that holds your current sound, tuning, colors, visuals and mode. Anyone who opens it gets the same setup.
+- **Reset all** puts the sound, tuning, colors and visuals back to how they started.
+
+### Mode
+
+- **Music** plays the four drifting voices. This is the normal mode.
+- **Patterns** steps through the 16 plate patterns one at a time. Each one plays its own note, and the About box explains its numbers and its shape. Use the arrow buttons or the **←** and **→** keys.
+- **Primes** plays a wave built from the Riemann zeros that jumps at the prime numbers. See [Hear the primes](#hear-the-primes).
+
+The four voices pause in Patterns and Primes.
+
 ### Voices
 
 <img src="screenshots/panel-voices.png" width="380" align="right" alt="The Voices panel">
@@ -109,6 +127,7 @@ Eight notes you can add on top of the voices. Tap one to hold it and tap again t
 | Lydian | Dreamy and floating. |
 | Hirajōshi | A Japanese scale, spare and slightly melancholy. |
 | Plate resonances | Every note is played at the real relative pitch of its pattern. Otherworldly. See [the science](#from-strings-to-plates). |
+| Riemann zeros | Notes spaced like numbers tied to the primes. Tense and strange, and some notes clash. See [the science](#notes-from-the-prime-numbers). |
 
 ### Tuning
 
@@ -136,6 +155,7 @@ Eight notes you can add on top of the voices. Tap one to hold it and tap again t
 - **Shimmer** sets how fast the colored panes pulse.
 - **Glass** sets how strongly the panes between the lines are colored.
 - **Sand lines** sets how thick the bright lines are.
+- **Real sand** shows one sand shared by all the notes, as on a real plate. See [why several notes at once is tricky](#why-several-notes-at-once-is-tricky).
 - **Show the note readout** adds a list of the sounding notes, with their frequencies, in the corner of the stage. It's off by default and never appears in recordings.
 
 <br clear="right">
@@ -146,6 +166,7 @@ Eight notes you can add on top of the voices. Tap one to hold it and tap again t
 |---|---|
 | Space | Start or stop |
 | 1 to 8 | Hold or release a play-along note |
+| ← and → | Previous or next pattern, in Patterns mode |
 | R | Start or stop recording |
 | H | Hide or show the controls |
 | F | Full screen |
@@ -156,7 +177,7 @@ Eight notes you can add on top of the voices. Tap one to hold it and tap again t
 
 <img src="screenshots/panel-record.png" width="380" align="right" alt="The Record panel">
 
-Nodal Glass can record the pattern and the sound together into a video file. The frame you see on screen is exactly what gets recorded. The controls, the note readout and your mouse pointer are left out.
+Nodal Glass can record the pattern and the sound together into a video file. The frame you see on screen is exactly what gets recorded. The controls, the note readout, the number strip in Primes mode and your mouse pointer are left out.
 
 1. **Frame** picks the video's shape and size.
    - 1920 × 1080 is standard YouTube HD.
@@ -189,7 +210,7 @@ Nodal Glass can record the pattern and the sound together into a video file. The
 
 ## Suggested settings
 
-Here are three starting points. Mix and match freely.
+Here are three starting points. Each one is also a one-tap button under **Presets**. Mix and match freely.
 
 **Calm 528 Hz mandala**
 
@@ -253,11 +274,48 @@ For this kind of plate, a pattern's pitch rises with the two numbers squared and
 
 When two notes sound together on a real plate, the sand can only settle where *both* patterns are still at the same time. Usually that's just a few scattered points, so the beautiful lines break into dots. Nodal Glass lets each voice keep its own lines in its own color instead. The science is real, and this last step is the artistic part.
 
+To see what one sand would really do, turn on **Real sand** under Visuals, or tap the **Real sand** preset. Then switch voices off one at a time and watch the lines come back.
+
 ![Two notes on a real plate versus in Nodal Glass](screenshots/science-two-notes.jpg)
 
 ### About the mandalas
 
 The mandala plates fold the square plate's pattern like a kaleidoscope, mirroring one slice around the circle. They're inspired by the round, symmetrical patterns that sound makes on the surface of water in a dish. The folding is an artistic choice rather than a simulation of a round plate.
+
+### Notes from the prime numbers
+
+In 1859 the mathematician **Bernhard Riemann** found that the prime numbers (2, 3, 5, 7, 11 and so on) are tied to a second list of numbers, now called the **Riemann zeros**. The list starts 14.13, 21.02, 25.01, and it never ends.
+
+Treat each zero as the frequency of a wave and add a great many of them together. The combined wave peaks at the primes and at their powers, such as 4, 8 and 9. You can [read more and hear 100 zeros layered together](https://web.math.ucsb.edu/~stopple/explicit) on Jeffrey Stopple's page.
+
+The **Riemann zeros** scale uses the first 16 zeros as notes. Here's what is real and what is artistic:
+
+- **The spacing is real.** The second zero is 1.487 times the first, so the second note is 1.487 times the pitch of the first, and so on up the list.
+- **The starting pitch is a choice.** The zeros aren't sounds and have no pitch of their own, so the lowest note is simply whatever you pick under Tuning.
+- **You won't hear the primes themselves in this scale.** That takes many zeros added together in step, not a few slowly drifting voices. For that, use Primes mode, described next.
+- **The patterns are the usual plate patterns.** They don't draw the primes.
+
+It's a real piece of mathematics to listen to. It isn't a hidden message.
+
+### Hear the primes
+
+Set **Mode** to **Primes**, or tap the **Hear the primes** preset. A marker counts slowly upward from 2, and a strip under the pattern shows a wave: the sum of one wave for each Riemann zero. Wherever the wave jumps, a note is struck and a pattern lights up.
+
+Nobody tells the wave what a prime is. Nodal Glass works out the zeros itself and adds up their waves, and the jumps land on the primes by themselves. They also land, more gently, on powers of primes such as 4, 8 and 9.
+
+The **Zeros** slider sets how many zeros go into the sum, and it's the heart of the idea:
+
+- **One zero** gives a single smooth wave that only hints at the first few primes.
+- **Ten zeros** give bumps, some in the right places and some not.
+- **A few hundred zeros** give a flat line that jumps right at the primes. From 2 to 100 there are 35 primes and prime powers. With 300 or 1,000 zeros the wave has exactly 35 clear peaks, one on each.
+
+The panel keeps count as it plays, so you can check this for yourself.
+
+What's real and what's artistic:
+
+- **The wave and where it jumps are real mathematics.**
+- **The notes, the patterns and the counting speed are artistic choices.** Each strike plays one of the 16 zero notes in turn, at a pitch set by your tuning.
+- **The number strip is a guide.** It isn't included in recordings.
 
 ### A note on "healing frequencies"
 
@@ -270,6 +328,7 @@ Many people find slow, steady tones deeply relaxing, and calm music and meditati
 - **Everything runs inside your browser.** Nothing you play, choose or record is uploaded anywhere.
 - **Recordings** are saved straight to your own computer.
 - **Settings** are remembered only in your own browser.
+- **Share links** hold settings only, such as the scale, tuning and colors. They're created on your own device.
 - **The only outside connection** is to Google Fonts, for the lettering.
 
 ---
