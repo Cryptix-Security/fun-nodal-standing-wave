@@ -18,6 +18,12 @@ This sample runs for three and a half minutes and was made with Nodal Glass's ow
 
 The repository holds a compressed copy of about 43 MB to keep downloads small. The app itself records at full quality.
 
+### A four-minute walkthrough
+
+[![Watch the walkthrough on YouTube](screenshots/walkthrough-thumbnail.jpg)](https://youtu.be/RV5Xv3F_HGA)
+
+[This captioned walkthrough on YouTube](https://youtu.be/RV5Xv3F_HGA) shows every part of the app in about four minutes, including the Riemann zeros scale and Hear the primes. There is no voice-over. The sound is the app itself.
+
 ## Recent improvements
 
 ### December 2026
@@ -31,6 +37,7 @@ The repository holds a compressed copy of about 43 MB to keep downloads small. T
 - **The About box.** A fixed box at the bottom of the panel explains whatever you point at or tap. See [The About box](#the-about-box).
 - **Presets.** Six one-tap setups, including the three from [Suggested settings](#suggested-settings).
 - **Share links.** Copy a link that opens Nodal Glass with your exact setup. Links copied from a downloaded copy point at the public site, so anyone can open them. See [Presets and share links](#presets-and-share-links).
+- **A walkthrough video.** A four-minute captioned tour of the whole app, on YouTube. See [A four-minute walkthrough](#a-four-minute-walkthrough).
 
 ### September 2026
 
