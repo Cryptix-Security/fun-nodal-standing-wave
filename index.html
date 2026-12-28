@@ -1217,6 +1217,14 @@ $('#resetBtn').addEventListener('click', () => {
   setMode('voices', false);
   toast('Everything is back to the starting setup.');
 });
+/* A copy opened from a file, from this computer's own server or inside another app has an address nobody else can open, so its links point at the public site. */
+const PUBLIC_URL = 'https://cryptix-security.github.io/fun-nodal-standing-wave/';
+function sharesOwnAddress() {
+  try {
+    if (window.claude || !/^https?:$/.test(location.protocol)) return false;
+    return !/^(localhost|127(\.\d+){3}|\[::1\]|0\.0\.0\.0)$|\.localhost$/.test(location.hostname);
+  } catch (e) { return false; }
+}
 function shareURL() {
   const p = new URLSearchParams();
   SHARE_KEYS.forEach(k => { if (S[k] !== DEF[k]) p.set(k, String(S[k])); });
@@ -1225,7 +1233,7 @@ function shareURL() {
   if (mode !== 'voices') p.set('mode', mode);
   if (mode === 'explore') p.set('pattern', String(exK + 1));
   const q = p.toString();
-  return location.href.split('#')[0] + (q ? '#' + q : '');
+  return (sharesOwnAddress() ? location.href.split('#')[0] : PUBLIC_URL) + (q ? '#' + q : '');
 }
 $('#shareBtn').addEventListener('click', async () => {
   const url = shareURL(), out = $('#shareOut');
@@ -1233,7 +1241,7 @@ $('#shareBtn').addEventListener('click', async () => {
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; }
   catch (e) { try { out.focus(); out.select(); ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
-  toast(ok ? 'Link copied. Anyone who opens it gets this setup.' : 'Copy the link from the box under the button.');
+  toast(!ok ? 'Copy the link from the box under the button.' : sharesOwnAddress() ? 'Link copied. Anyone who opens it gets this setup.' : 'Link copied. It opens this setup on the Nodal Glass website.');
 });
 function clearShareHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 window.addEventListener('hashchange', () => {
@@ -1536,7 +1544,7 @@ const HELP = {
   panel: {t: 'Hide controls', b: 'Hides this panel for a clean, full view of the pattern. Press H, or the Show controls button, to bring it back.'},
   fs: {t: 'Full screen', b: 'Fills the whole screen with Nodal Glass. Press F or Esc to leave. Together with Hide controls it leaves nothing but the pattern.'},
   preset: {t: id => 'Preset: ' + PRESETS[id].label, b: id => PRESETS[id].help + ' One tap sets everything up and starts the sound. Your volume and recording settings are left alone.'},
-  share: {t: 'Copy share link', b: 'Copies a link that holds your current sound, tuning, colors, visuals and mode. Anyone who opens it gets the same setup. The link holds settings only, so nothing you play or record is uploaded anywhere.'},
+  share: {t: 'Copy share link', b: 'Copies a link that holds your current sound, tuning, colors, visuals and mode. Anyone who opens it gets the same setup. From a copy on your own computer, the link opens the Nodal Glass website. The link holds settings only, so nothing you play or record is uploaded anywhere.'},
   reset: {t: 'Reset all', b: 'Puts every sound, tuning, color and visual setting back to how it was when you first opened Nodal Glass, and returns to Music mode. Volume and recording settings are left alone.'},
   mode: {t: 'Mode', b: 'Music plays the four drifting voices. Patterns steps through the 16 plate patterns one at a time, each with its sound and an explanation here. Primes adds up waves from the Riemann zeros and strikes a note wherever the sum jumps, which happens at the prime numbers. The four voices pause in Patterns and Primes.'},
   explore: {t: () => 'Pattern ' + (exK + 1) + ' of 16: ' + modeLbl(exK), b: patternText},
