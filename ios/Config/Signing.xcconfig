@@ -1,0 +1,3 @@
+// Signing details stay out of the repository.
+// To run on a phone, copy Local.xcconfig.example to Local.xcconfig and put your Apple team ID in it.
+#include? "Local.xcconfig"

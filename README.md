@@ -39,6 +39,7 @@ The repository holds a compressed copy of about 43 MB to keep downloads small. T
 - **Share links.** Copy a link that opens Nodal Glass with your exact setup. Links copied from a downloaded copy point at the public site, so anyone can open them. See [Presets and share links](#presets-and-share-links).
 - **Binaural beat.** An optional headphone mode that plays a slightly different tone in each ear, from 1 to 40 Hz apart. See [Sound](#sound).
 - **A walkthrough video.** A four-minute captioned tour of the whole app, on YouTube. See [A four-minute walkthrough](#a-four-minute-walkthrough).
+- **iPhone app source.** An early native iPhone version, as source code to build with Xcode. See [An iPhone app, for builders](#an-iphone-app-for-builders).
 
 ### September 2026
 
@@ -91,6 +92,12 @@ It works offline. The only difference is that the lettering falls back to your c
 On phones the pattern sits on top and the controls scroll underneath.
 
 <p align="center"><img src="screenshots/phone.jpg" width="300" alt="Nodal Glass on a phone"></p>
+
+### An iPhone app, for builders
+
+The [ios](ios/) folder holds the source code of an early native iPhone version, with the same modes, sounds and patterns. It isn't on the App Store, so using it means building it yourself with Xcode on a Mac. [Its own guide](ios/README.md) explains how.
+
+For everyone else, the website above is still the way to use Nodal Glass on a phone.
 
 ---
 

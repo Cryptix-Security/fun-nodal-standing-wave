@@ -1,0 +1,582 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B0E05BF8F4B42D73D69842E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 794AA5B31537431B9BE842D0 /* RootView.swift */; };
+		0BF74F55D6D179A1B6BCC0F7 /* PrimesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30CE03A599BF6A594BAD761 /* PrimesTests.swift */; };
+		1D167F5B87AF5EF1611ECE7C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 71B8347E3A26BD271D81274F /* Assets.xcassets */; };
+		250C393B2D9FE7C46AADF5C6 /* Conductor+Recording.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3C7AF5C2A88976A91BDAD1 /* Conductor+Recording.swift */; };
+		2FA1B57A375198DB3AB6D9E7 /* PlateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E24F9539E81ADF4643B90DEE /* PlateView.swift */; };
+		304B51DAA8E2F91C310EB12F /* Spectrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7FDA97DAE24416B9EE87583 /* Spectrum.swift */; };
+		3947FFD614CA183C28ACD9A4 /* VideoRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967384F7FFD14B5C8AE87B72 /* VideoRecorderTests.swift */; };
+		43D1391A626D95317D8DF312 /* SynthCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9C72A1B62E3298B28E6FD8 /* SynthCore.swift */; };
+		44B728139CD57ABEBD3C7F78 /* Plate.metal.txt in Resources */ = {isa = PBXBuildFile; fileRef = 72AE33F1230B1E476CD602CB /* Plate.metal.txt */; };
+		452631F42E6981923A1DBD62 /* SetupLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F3D93FD594CC48BA4A690E /* SetupLink.swift */; };
+		4F12E3F4E30570BDC978AF49 /* ControlsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ADA6A8F63AEAB1519630811 /* ControlsSheet.swift */; };
+		52969DBD8691271ED7D27A28 /* Conductor+Primes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4908533582775CA6756D5381 /* Conductor+Primes.swift */; };
+		5D4D0005647533D7D84B68E0 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C14AEA6DEE204F70F86D4 /* AudioEngine.swift */; };
+		5E36618808232877A6665D83 /* ConductorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F44200B94676A29A6F9D39 /* ConductorTests.swift */; };
+		6987CB39CE17ED3A04BEFD90 /* Primes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3553B410461317C50D7A1D5E /* Primes.swift */; };
+		6BC9D7E0F91F538F458FC7AF /* VideoRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA4A3B5421F23C47D5A2D96 /* VideoRecorder.swift */; };
+		827838DC9E2C7F3AD817C26F /* Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F75B1D3F7F596DD64C81705C /* Presets.swift */; };
+		84BD3F837BD399C27DA70BB8 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CD6AB5CD53113E18D2E1A2 /* Settings.swift */; };
+		86601F0BEF00A37B2A448FE1 /* PrimesStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDFDDA21575534D3555A3362 /* PrimesStrip.swift */; };
+		86CBB5844E8D6CD48C7A3B9C /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289D19C1A5AF52BBF1ABD81E /* Help.swift */; };
+		87C76446D9151F3CD1554E63 /* Tables.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A860B370A998EC44DA0FD66 /* Tables.swift */; };
+		89C7E42764F5CABF7EFF68B2 /* SetupLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB36433C6E75E33C0053FECD /* SetupLinkTests.swift */; };
+		A7C38FCFBF502BF09B5F257B /* Pitch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D74662A60A04D4B9B5D6BE /* Pitch.swift */; };
+		B0D7D33F5C3B14E5AEFA97B7 /* Conductor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B60D490830CE5FAFCF71A8E5 /* Conductor.swift */; };
+		B2F892102BE87A3DF3B356A8 /* NodalGlassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACE7BF2F1C80D4A80739C78 /* NodalGlassApp.swift */; };
+		BA54B3CCD8631FC28A8FCA78 /* NowPlaying.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C7559F9F397491359F2CB5C /* NowPlaying.swift */; };
+		BE3BAED4AEF494401715CC8E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47F6CD717CD69AF40C3D38BD /* Components.swift */; };
+		C5EF32C5122473FFD5B51A9E /* RecordSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C9D11DC446B8BA052A2949B /* RecordSection.swift */; };
+		CB3F2D1621CD6CA92F9D3335 /* Convolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD8B35A7230267D9CA28DF3 /* Convolver.swift */; };
+		CB95C480B1500A705EA52DA4 /* SynthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E80A8A047B658D8C759F9B /* SynthTests.swift */; };
+		D45EC0C711271829C9E47DFF /* Compressor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7845B96A03616F1686C7E3 /* Compressor.swift */; };
+		E5CE454BBDF1EDE89066C2DF /* PitchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339E6B0E4B66B7E354A45507 /* PitchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8A89CBD4ADA6994D37D70B4E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BB466C5C2CA9D372C805E0A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E332163130F86E6B5CD76B60;
+			remoteInfo = NodalGlass;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		027B68390E60CE23986FEF2E /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		09F3D93FD594CC48BA4A690E /* SetupLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupLink.swift; sourceTree = "<group>"; };
+		0A860B370A998EC44DA0FD66 /* Tables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tables.swift; sourceTree = "<group>"; };
+		0A9C72A1B62E3298B28E6FD8 /* SynthCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynthCore.swift; sourceTree = "<group>"; };
+		0D9C14AEA6DEE204F70F86D4 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+		1ADA6A8F63AEAB1519630811 /* ControlsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsSheet.swift; sourceTree = "<group>"; };
+		289D19C1A5AF52BBF1ABD81E /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
+		2C7559F9F397491359F2CB5C /* NowPlaying.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlaying.swift; sourceTree = "<group>"; };
+		339E6B0E4B66B7E354A45507 /* PitchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchTests.swift; sourceTree = "<group>"; };
+		3553B410461317C50D7A1D5E /* Primes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Primes.swift; sourceTree = "<group>"; };
+		37C9C2C4BAB354E3D037498B /* NodalGlass.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NodalGlass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F6CD717CD69AF40C3D38BD /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		4908533582775CA6756D5381 /* Conductor+Primes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Conductor+Primes.swift"; sourceTree = "<group>"; };
+		4DD8B35A7230267D9CA28DF3 /* Convolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Convolver.swift; sourceTree = "<group>"; };
+		6C9D11DC446B8BA052A2949B /* RecordSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSection.swift; sourceTree = "<group>"; };
+		71B8347E3A26BD271D81274F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		72AE33F1230B1E476CD602CB /* Plate.metal.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Plate.metal.txt; sourceTree = "<group>"; };
+		76D74662A60A04D4B9B5D6BE /* Pitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pitch.swift; sourceTree = "<group>"; };
+		794AA5B31537431B9BE842D0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		967384F7FFD14B5C8AE87B72 /* VideoRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecorderTests.swift; sourceTree = "<group>"; };
+		9ACE7BF2F1C80D4A80739C78 /* NodalGlassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodalGlassApp.swift; sourceTree = "<group>"; };
+		9C3C7AF5C2A88976A91BDAD1 /* Conductor+Recording.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Conductor+Recording.swift"; sourceTree = "<group>"; };
+		A7FDA97DAE24416B9EE87583 /* Spectrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spectrum.swift; sourceTree = "<group>"; };
+		AB36433C6E75E33C0053FECD /* SetupLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupLinkTests.swift; sourceTree = "<group>"; };
+		ABA4A3B5421F23C47D5A2D96 /* VideoRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecorder.swift; sourceTree = "<group>"; };
+		B60D490830CE5FAFCF71A8E5 /* Conductor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conductor.swift; sourceTree = "<group>"; };
+		BC7845B96A03616F1686C7E3 /* Compressor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compressor.swift; sourceTree = "<group>"; };
+		C1F44200B94676A29A6F9D39 /* ConductorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConductorTests.swift; sourceTree = "<group>"; };
+		CBB9BC41F123D002083F2D82 /* NodalGlassTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NodalGlassTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D30CE03A599BF6A594BAD761 /* PrimesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimesTests.swift; sourceTree = "<group>"; };
+		DDFDDA21575534D3555A3362 /* PrimesStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimesStrip.swift; sourceTree = "<group>"; };
+		E24F9539E81ADF4643B90DEE /* PlateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateView.swift; sourceTree = "<group>"; };
+		E97B9D31051D201018D57E56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F3E80A8A047B658D8C759F9B /* SynthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynthTests.swift; sourceTree = "<group>"; };
+		F6CD6AB5CD53113E18D2E1A2 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		F75B1D3F7F596DD64C81705C /* Presets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presets.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		035AB7CD54F3BDC6F954F312 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				76D74662A60A04D4B9B5D6BE /* Pitch.swift */,
+				F75B1D3F7F596DD64C81705C /* Presets.swift */,
+				3553B410461317C50D7A1D5E /* Primes.swift */,
+				F6CD6AB5CD53113E18D2E1A2 /* Settings.swift */,
+				09F3D93FD594CC48BA4A690E /* SetupLink.swift */,
+				0A860B370A998EC44DA0FD66 /* Tables.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		1C2579F012FECA60A0FA1442 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				B60D490830CE5FAFCF71A8E5 /* Conductor.swift */,
+				4908533582775CA6756D5381 /* Conductor+Primes.swift */,
+				9C3C7AF5C2A88976A91BDAD1 /* Conductor+Recording.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		31598C3F2742BCCC39BE3C22 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				0D9C14AEA6DEE204F70F86D4 /* AudioEngine.swift */,
+				BC7845B96A03616F1686C7E3 /* Compressor.swift */,
+				4DD8B35A7230267D9CA28DF3 /* Convolver.swift */,
+				2C7559F9F397491359F2CB5C /* NowPlaying.swift */,
+				A7FDA97DAE24416B9EE87583 /* Spectrum.swift */,
+				0A9C72A1B62E3298B28E6FD8 /* SynthCore.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		35C1B5EB419FF3278D0BAF4B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				027B68390E60CE23986FEF2E /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		3CE83ABF1F29AB9CDCF51030 /* NodalGlassTests */ = {
+			isa = PBXGroup;
+			children = (
+				C1F44200B94676A29A6F9D39 /* ConductorTests.swift */,
+				339E6B0E4B66B7E354A45507 /* PitchTests.swift */,
+				D30CE03A599BF6A594BAD761 /* PrimesTests.swift */,
+				AB36433C6E75E33C0053FECD /* SetupLinkTests.swift */,
+				F3E80A8A047B658D8C759F9B /* SynthTests.swift */,
+				967384F7FFD14B5C8AE87B72 /* VideoRecorderTests.swift */,
+			);
+			path = NodalGlassTests;
+			sourceTree = "<group>";
+		};
+		69EE63FEF9B8E7D66149987A /* Render */ = {
+			isa = PBXGroup;
+			children = (
+				72AE33F1230B1E476CD602CB /* Plate.metal.txt */,
+				E24F9539E81ADF4643B90DEE /* PlateView.swift */,
+				ABA4A3B5421F23C47D5A2D96 /* VideoRecorder.swift */,
+			);
+			path = Render;
+			sourceTree = "<group>";
+		};
+		9A2F75B68A73CACDF052D172 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				37C9C2C4BAB354E3D037498B /* NodalGlass.app */,
+				CBB9BC41F123D002083F2D82 /* NodalGlassTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BE5C2A0A7AD1D6BF7074D8DB /* NodalGlass */ = {
+			isa = PBXGroup;
+			children = (
+				71B8347E3A26BD271D81274F /* Assets.xcassets */,
+				E97B9D31051D201018D57E56 /* Info.plist */,
+				9ACE7BF2F1C80D4A80739C78 /* NodalGlassApp.swift */,
+				31598C3F2742BCCC39BE3C22 /* Audio */,
+				1C2579F012FECA60A0FA1442 /* Engine */,
+				035AB7CD54F3BDC6F954F312 /* Model */,
+				69EE63FEF9B8E7D66149987A /* Render */,
+				EB0CDDF9ED0006018A4E32A2 /* UI */,
+			);
+			path = NodalGlass;
+			sourceTree = "<group>";
+		};
+		D3E21B0340141B7775FD5719 = {
+			isa = PBXGroup;
+			children = (
+				35C1B5EB419FF3278D0BAF4B /* Config */,
+				BE5C2A0A7AD1D6BF7074D8DB /* NodalGlass */,
+				3CE83ABF1F29AB9CDCF51030 /* NodalGlassTests */,
+				9A2F75B68A73CACDF052D172 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EB0CDDF9ED0006018A4E32A2 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				47F6CD717CD69AF40C3D38BD /* Components.swift */,
+				1ADA6A8F63AEAB1519630811 /* ControlsSheet.swift */,
+				289D19C1A5AF52BBF1ABD81E /* Help.swift */,
+				DDFDDA21575534D3555A3362 /* PrimesStrip.swift */,
+				6C9D11DC446B8BA052A2949B /* RecordSection.swift */,
+				794AA5B31537431B9BE842D0 /* RootView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B6587D96FCA70869DA408ED6 /* NodalGlassTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 81C5F2A5DDD4C0DD09BE6E98 /* Build configuration list for PBXNativeTarget "NodalGlassTests" */;
+			buildPhases = (
+				A83D4324550C2FA78C701A91 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B0E199A2A762301FEF5B955 /* PBXTargetDependency */,
+			);
+			name = NodalGlassTests;
+			packageProductDependencies = (
+			);
+			productName = NodalGlassTests;
+			productReference = CBB9BC41F123D002083F2D82 /* NodalGlassTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E332163130F86E6B5CD76B60 /* NodalGlass */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 229BDE83F2BBCDE61FC1E893 /* Build configuration list for PBXNativeTarget "NodalGlass" */;
+			buildPhases = (
+				DF8D8090DCFFE19FFF547139 /* Sources */,
+				23A165EAA6F8E7598A0110A1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NodalGlass;
+			packageProductDependencies = (
+			);
+			productName = NodalGlass;
+			productReference = 37C9C2C4BAB354E3D037498B /* NodalGlass.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5BB466C5C2CA9D372C805E0A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B6587D96FCA70869DA408ED6 = {
+						ProvisioningStyle = Automatic;
+					};
+					E332163130F86E6B5CD76B60 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B7A1982957ECC1716A289E7A /* Build configuration list for PBXProject "NodalGlass" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D3E21B0340141B7775FD5719;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9A2F75B68A73CACDF052D172 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E332163130F86E6B5CD76B60 /* NodalGlass */,
+				B6587D96FCA70869DA408ED6 /* NodalGlassTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		23A165EAA6F8E7598A0110A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D167F5B87AF5EF1611ECE7C /* Assets.xcassets in Resources */,
+				44B728139CD57ABEBD3C7F78 /* Plate.metal.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A83D4324550C2FA78C701A91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E36618808232877A6665D83 /* ConductorTests.swift in Sources */,
+				E5CE454BBDF1EDE89066C2DF /* PitchTests.swift in Sources */,
+				0BF74F55D6D179A1B6BCC0F7 /* PrimesTests.swift in Sources */,
+				89C7E42764F5CABF7EFF68B2 /* SetupLinkTests.swift in Sources */,
+				CB95C480B1500A705EA52DA4 /* SynthTests.swift in Sources */,
+				3947FFD614CA183C28ACD9A4 /* VideoRecorderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF8D8090DCFFE19FFF547139 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D4D0005647533D7D84B68E0 /* AudioEngine.swift in Sources */,
+				BE3BAED4AEF494401715CC8E /* Components.swift in Sources */,
+				D45EC0C711271829C9E47DFF /* Compressor.swift in Sources */,
+				52969DBD8691271ED7D27A28 /* Conductor+Primes.swift in Sources */,
+				250C393B2D9FE7C46AADF5C6 /* Conductor+Recording.swift in Sources */,
+				B0D7D33F5C3B14E5AEFA97B7 /* Conductor.swift in Sources */,
+				4F12E3F4E30570BDC978AF49 /* ControlsSheet.swift in Sources */,
+				CB3F2D1621CD6CA92F9D3335 /* Convolver.swift in Sources */,
+				86CBB5844E8D6CD48C7A3B9C /* Help.swift in Sources */,
+				B2F892102BE87A3DF3B356A8 /* NodalGlassApp.swift in Sources */,
+				BA54B3CCD8631FC28A8FCA78 /* NowPlaying.swift in Sources */,
+				A7C38FCFBF502BF09B5F257B /* Pitch.swift in Sources */,
+				2FA1B57A375198DB3AB6D9E7 /* PlateView.swift in Sources */,
+				827838DC9E2C7F3AD817C26F /* Presets.swift in Sources */,
+				6987CB39CE17ED3A04BEFD90 /* Primes.swift in Sources */,
+				86601F0BEF00A37B2A448FE1 /* PrimesStrip.swift in Sources */,
+				C5EF32C5122473FFD5B51A9E /* RecordSection.swift in Sources */,
+				0B0E05BF8F4B42D73D69842E /* RootView.swift in Sources */,
+				84BD3F837BD399C27DA70BB8 /* Settings.swift in Sources */,
+				452631F42E6981923A1DBD62 /* SetupLink.swift in Sources */,
+				304B51DAA8E2F91C310EB12F /* Spectrum.swift in Sources */,
+				43D1391A626D95317D8DF312 /* SynthCore.swift in Sources */,
+				87C76446D9151F3CD1554E63 /* Tables.swift in Sources */,
+				6BC9D7E0F91F538F458FC7AF /* VideoRecorder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1B0E199A2A762301FEF5B955 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E332163130F86E6B5CD76B60 /* NodalGlass */;
+			targetProxy = 8A89CBD4ADA6994D37D70B4E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		77D127402FEAD7B4EDC6A25B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mtoren.nodalglass.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NodalGlass.app/NodalGlass";
+			};
+			name = Debug;
+		};
+		995D44CBC22202E737AE553C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = NodalGlass/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mtoren.nodalglass;
+				PRODUCT_NAME = NodalGlass;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B610AF1B0821CC1A2AE574C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mtoren.nodalglass.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NodalGlass.app/NodalGlass";
+			};
+			name = Release;
+		};
+		CB8EC52F1505B25DAFE67CB8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = NodalGlass/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mtoren.nodalglass;
+				PRODUCT_NAME = NodalGlass;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DEFBB8979F851A315BB693DE /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 027B68390E60CE23986FEF2E /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F6AEA4135100BFD2B348EFCE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 027B68390E60CE23986FEF2E /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		229BDE83F2BBCDE61FC1E893 /* Build configuration list for PBXNativeTarget "NodalGlass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				995D44CBC22202E737AE553C /* Debug */,
+				CB8EC52F1505B25DAFE67CB8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		81C5F2A5DDD4C0DD09BE6E98 /* Build configuration list for PBXNativeTarget "NodalGlassTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77D127402FEAD7B4EDC6A25B /* Debug */,
+				B610AF1B0821CC1A2AE574C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B7A1982957ECC1716A289E7A /* Build configuration list for PBXProject "NodalGlass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6AEA4135100BFD2B348EFCE /* Debug */,
+				DEFBB8979F851A315BB693DE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5BB466C5C2CA9D372C805E0A /* Project object */;
+}
