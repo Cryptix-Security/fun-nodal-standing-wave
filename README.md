@@ -152,7 +152,7 @@ Eight notes you can add on top of the voices. Tap one to hold it and tap again t
 
 ### Sound
 
-<img src="screenshots/panel-sound.png" width="380" align="right" alt="The Sound panel">
+<img src="screenshots/panel-sound.png" width="380" align="right" alt="The Sound panel, with the binaural beat switched on">
 
 - **Scale** is the set of notes the voices choose from.
 - **Tone** is the character of the sound: Soft organ, Pure sine, Hollow or Warm reed.
