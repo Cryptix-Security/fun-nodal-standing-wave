@@ -211,8 +211,7 @@ final class VideoRecorder {
             audioInput?.markAsFinished()
             writer.finishWriting { [self] in
                 let url = writer.outputURL
-                let attributes = try? FileManager.default.attributesOfItem(atPath: url.path)
-                let bytes = (attributes?[.size] as? NSNumber)?.intValue ?? 0
+                let bytes = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
                 let ok = writer.status == .completed && frames > 0 && bytes > 0
                 DispatchQueue.main.async { [self] in
                     self.writer = nil; videoInput = nil; audioInput = nil; adaptor = nil; textureCache = nil

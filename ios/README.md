@@ -70,6 +70,10 @@ The simulator needs no signing. To run on a physical phone:
 - **Recording draws its own frames.** The browser records its canvas. Here each recorded frame is drawn a second time, off screen, at the chosen frame size, so a portrait phone still makes a 16:9 video. The sound comes from a tap on the engine's output. Nothing can be drawn in the background, so a recording ends (and is kept) if the app leaves the screen. The readout, the controls and the Primes number strip are not in the video.
 - **Share links point at the website.** The app has no link scheme of its own, so a link opens the web app. To open one in this app, copy it and use "Open a copied link".
 
+## Privacy
+
+The app collects nothing and makes no network requests. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 The [license](../LICENSE) at the top of this repository covers this folder too: Nodal Glass is free to use, but it is not open source.

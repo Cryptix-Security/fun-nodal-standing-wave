@@ -83,7 +83,8 @@ struct PrimesStrip: View {
         let caption = Text("Sum of " + Primes.zerosWord(wave.zeroCount))
             .font(.system(size: 11, design: .monospaced)).foregroundColor(Theme.text.opacity(0.82))
         c.draw(caption, at: CGPoint(x: 12, y: yTop - 12), anchor: .bottomLeading)
-        if w >= 420 && p.peaks > 0 {
+        // Only where both captions fit side by side. On a phone the tally is in the controls instead.
+        if w >= 560 && p.peaks > 0 {
             let tally = Text("\(p.onTarget) of \(p.peaks) peaks on primes or their powers")
                 .font(.system(size: 11, design: .monospaced)).foregroundColor(Theme.text.opacity(0.82))
             c.draw(tally, at: CGPoint(x: w - 12, y: yTop - 12), anchor: .bottomTrailing)
