@@ -37,6 +37,7 @@ The repository holds a compressed copy of about 43 MB to keep downloads small. T
 - **The About box.** A fixed box at the bottom of the panel explains whatever you point at or tap. See [The About box](#the-about-box).
 - **Presets.** Six one-tap setups, including the three from [Suggested settings](#suggested-settings).
 - **Share links.** Copy a link that opens Nodal Glass with your exact setup. Links copied from a downloaded copy point at the public site, so anyone can open them. See [Presets and share links](#presets-and-share-links).
+- **Binaural beat.** An optional headphone mode that plays a slightly different tone in each ear, from 1 to 40 Hz apart. See [Sound](#sound).
 - **A walkthrough video.** A four-minute captioned tour of the whole app, on YouTube. See [A four-minute walkthrough](#a-four-minute-walkthrough).
 
 ### September 2026
@@ -158,6 +159,10 @@ Eight notes you can add on top of the voices. Tap one to hold it and tap again t
 - **Pace** is how often notes change. Lower is slower and calmer.
 - **Volume** sets the listening level. It also sets the level of any video you record.
 - **Reverb** adds a sense of space, like a large quiet room.
+- **Binaural beat, for headphones** adds a quiet pure tone in each ear, a few hertz apart. Through headphones your hearing combines the two into a slow pulse. It's off by default.
+  - *Beat rate* sets how many times a second the pulse comes, from 1 to 40 Hz. The left ear gets the key note and the right ear is higher by the rate you choose.
+  - *Beat level* sets how loud the two tones are next to the music.
+  - Through speakers the tones mix in the air and you hear an ordinary wobble instead. Studies disagree on whether binaural beats change brain waves, so Nodal Glass doesn't claim that they do.
 
 <br clear="right">
 

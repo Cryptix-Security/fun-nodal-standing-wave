@@ -267,6 +267,12 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
         <div class="field"><label for="volume">Volume</label><input type="range" id="volume" min="0" max="1" step="0.01"><output id="volumeOut" for="volume"></output></div>
         <div class="field"><label for="reverb">Reverb</label><input type="range" id="reverb" min="0" max="1" step="0.01"><output id="reverbOut" for="reverb"></output></div>
       </div>
+      <label class="check"><input type="checkbox" id="binChk">Binaural beat, for headphones</label>
+      <div class="fields" id="binBox" hidden>
+        <div class="field"><label for="beat">Beat rate</label><input type="range" id="beat" min="1" max="40" step="0.5"><output id="beatOut" for="beat"></output></div>
+        <div class="field"><label for="beatLevel">Beat level</label><input type="range" id="beatLevel" min="0" max="1" step="0.01"><output id="beatLevelOut" for="beatLevel"></output></div>
+        <p class="hint" id="binHint"></p>
+      </div>
     </section>
 
     <section aria-labelledby="secTune">
@@ -345,6 +351,7 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--h
       <p>Choose the Plate resonances scale to hear each mode at its true relative pitch, proportional to m² + n². With several notes at once, real sand would blur into dots, so here each voice draws its own lines in its own color.</p>
       <p>The Riemann zeros scale keeps the spacing of the first 16 Riemann zeros, numbers deeply tied to the primes. Added together in large numbers, waves at these frequencies peak at the primes and their powers. The starting pitch and the patterns are an artistic choice, and no healing or hidden message is implied.</p>
       <p>Mode switches between the music, a tour of the 16 patterns one at a time, and a wave built from the Riemann zeros that jumps at the prime numbers. Real sand, under Visuals, shows what a single sand would do with several notes at once. The About box at the bottom of this panel explains whatever you point at or tap.</p>
+      <p>The binaural beat, under Sound, plays a quiet tone in each ear a few hertz apart, and through headphones your hearing turns the gap into a slow pulse. No effect on the brain is claimed.</p>
       <dl class="keysmap">
         <dt><kbd>Space</kbd></dt><dd>Start or stop</dd>
         <dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Hold or release a note</dd>
@@ -441,6 +448,7 @@ const DEF = {scale: 'minor-penta', root: 9, timbre: 'organ', pace: 1, volume: .8
   plate: 'm12', zoom: 1, rotation: 0, shimmer: reduceMotion ? .4 : 1, glass: 1, lines: 5, readout: false,
   frame: '1080p', fps: 30, quality: 'std', autostop: 0, fade: true, voices: [true, true, true, true],
   tuning: 'a432', freq: 528, intonation: 'equal', holdDrone: false, sand: false, zeros: 1000, help: !narrow,
+  binaural: false, beat: 10, beatLevel: .4,
   colors: ['#8B83E8', '#4FC39C', '#F2C66B', '#E0605A', '#D9CBB0']};
 const S = Object.assign({}, DEF, {voices: DEF.voices.slice(), colors: DEF.colors.slice()});
 try {
@@ -450,7 +458,7 @@ try {
     for (const k in DEF) if (o && o[k] !== undefined && typeof o[k] === typeof DEF[k]) S[k] = o[k];
   }
 } catch (e) {}
-const RANGES = {pace: [.5, 2], volume: [0, 1], reverb: [0, 1], zoom: [.6, 2.5], rotation: [-60, 60], shimmer: [0, 3], glass: [0, 1.6], lines: [1, 12]};
+const RANGES = {pace: [.5, 2], volume: [0, 1], reverb: [0, 1], zoom: [.6, 2.5], rotation: [-60, 60], shimmer: [0, 3], glass: [0, 1.6], lines: [1, 12], beat: [1, 40], beatLevel: [0, 1]};
 function sanitize() {
   if (!SCALES[S.scale]) S.scale = DEF.scale;
   if (!TIMBRES[S.timbre]) S.timbre = DEF.timbre;
@@ -470,7 +478,7 @@ function sanitize() {
   S.voices = S.voices.map(Boolean);
 }
 /* share links: the settings that make up a setup travel in the page address, after the # */
-const SHARE_KEYS = ['scale', 'root', 'timbre', 'pace', 'reverb', 'tuning', 'freq', 'intonation', 'holdDrone', 'plate', 'zoom', 'rotation', 'shimmer', 'glass', 'lines', 'sand', 'zeros'];
+const SHARE_KEYS = ['scale', 'root', 'timbre', 'pace', 'reverb', 'tuning', 'freq', 'intonation', 'holdDrone', 'plate', 'zoom', 'rotation', 'shimmer', 'glass', 'lines', 'sand', 'zeros', 'binaural', 'beat'];
 function settingsBase() {
   const o = {};
   SHARE_KEYS.forEach(k => { o[k] = DEF[k]; });
@@ -572,14 +580,16 @@ function ensureAudio() {
   if (ac) return true;
   try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; return false; }
   const bus = ac.createGain(), lp = ac.createBiquadFilter(), dry = ac.createGain(), conv = ac.createConvolver(),
-    wet = ac.createGain(), master = ac.createGain(), comp = ac.createDynamicsCompressor(), fade = ac.createGain();
+    wet = ac.createGain(), master = ac.createGain(), comp = ac.createDynamicsCompressor(), fade = ac.createGain(), binBus = ac.createGain();
   lp.type = 'lowpass'; lp.Q.value = 0.3;
   conv.buffer = makeIR();
   comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
   fade.gain.value = fadeValue(now());
   bus.connect(lp); lp.connect(dry); lp.connect(conv); conv.connect(wet);
   dry.connect(master); wet.connect(master); master.connect(comp); comp.connect(fade); fade.connect(ac.destination);
-  nodes = {bus, lp, dry, wet, master, fade, dest: null};
+  /* the binaural tones skip the reverb and the compressor, so each ear's tone stays clean and separate */
+  binBus.gain.value = S.volume; binBus.connect(fade);
+  nodes = {bus, lp, dry, wet, master, fade, binBus, dest: null};
   applyMix();
   return true;
 }
@@ -587,6 +597,7 @@ function applyMix() {
   if (!nodes) return;
   const t = ac.currentTime, tb = TIMBRES[S.timbre];
   nodes.master.gain.setTargetAtTime(S.volume * tb.g, t, 0.05);
+  nodes.binBus.gain.setTargetAtTime(S.volume, t, 0.05);
   nodes.wet.gain.setTargetAtTime(S.reverb * 0.9, t, 0.1);
   nodes.dry.gain.setTargetAtTime(1 - S.reverb * 0.45, t, 0.1);
   nodes.lp.frequency.setTargetAtTime(tb.lp, t, 0.1);
@@ -597,6 +608,48 @@ function wave() {
     waves[S.timbre] = ac.createPeriodicWave(new Float32Array(h.length), Float32Array.from(h));
   }
   return waves[S.timbre];
+}
+
+/* ---------- binaural beat: a quiet pure tone in each ear, a few hertz apart ---------- */
+/* The left ear gets the key note, an octave above the drone, so it stays in tune with the music. The right ear gets a tone
+   higher by the beat rate. If a voice lands on the key note, any ordinary beating it causes is then at the chosen rate too.
+   Each tone goes to one ear only. The slow pulse is made by the listener's hearing, which is why it needs headphones. */
+const BIN_MAX = 0.12;
+let bin = null;
+function binFreqs() { const c = baseFreq() * 2; return [c, c + S.beat]; }
+const binGain = () => BIN_MAX * S.beatLevel;
+function binOn(fadeIn) {
+  if (!ac || !nodes || bin || !S.binaural) return;
+  const t = ac.currentTime, g = ac.createGain(), merge = ac.createChannelMerger(2);
+  const oscs = binFreqs().map((f, ear) => {
+    const o = ac.createOscillator();
+    o.type = 'sine'; o.frequency.value = f;
+    o.connect(merge, 0, ear); o.start(t);
+    return o;
+  });
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(binGain(), t + Math.max(0.05, fadeIn));
+  merge.connect(g); g.connect(nodes.binBus);
+  bin = {oscs, g};
+}
+function binOff(sec) {
+  if (!bin || !ac) return;
+  const at = ac.currentTime, gp = bin.g.gain, b = bin;
+  bin = null;
+  gp.cancelScheduledValues(at);
+  gp.setValueAtTime(gp.value, at);
+  gp.linearRampToValueAtTime(0, at + sec);
+  b.oscs.forEach(o => { try { o.stop(at + sec + 0.05); } catch (e) {} });
+  setTimeout(() => { try { b.g.disconnect(); } catch (e) {} }, (sec + 0.3) * 1000);
+}
+/* brings the two tones in line with the current settings: on or off, rate, level and key note */
+function binApply(glide) {
+  if (!S.binaural || !running) { binOff(1.5); return; }
+  if (!bin) { binOn(2); return; }
+  const at = ac.currentTime, f = binFreqs();
+  bin.oscs.forEach((o, ear) => o.frequency.setTargetAtTime(f[ear], at, glide || 0.05));
+  bin.g.gain.cancelScheduledValues(at);
+  bin.g.gain.setTargetAtTime(binGain(), at, 0.08);
 }
 
 /* ---------- layers: one per sounding note ---------- */
@@ -685,11 +738,13 @@ function start() {
     if (live.length) live.forEach(L => soundOn(L, 1.5));
     else modeLayers(1.5);
   }
+  binOn(3);
   updateTransport(); wake();
 }
 function stop() {
   running = false;
   layers.forEach(L => { if (L.tOff == null) release(L, 3); });
+  binOff(3);
   V.forEach(v => { v.next = Infinity; });
   updateTransport(); renderKeys();
   if (recording) requestStopRecording();
@@ -735,7 +790,8 @@ function retune() {
       L.osc.detune.setTargetAtTime(S.intonation === 'just' ? 0 : (L.det || 0) * 7, at, 0.3);
     });
   }
-  renderVoices(); renderKeys(); renderTuning(); renderMode();
+  binApply(0.5);
+  renderVoices(); renderKeys(); renderTuning(); renderMode(); renderBin();
 }
 function applyHold() {
   const v = V[0];
@@ -1144,6 +1200,19 @@ bindSelect('#toneSel', 'timbre', TIMBRES, null, retimbre);
 bindRange('#pace', 'pace', v => v.toFixed(1) + '×');
 bindRange('#volume', 'volume', v => Math.round(v * 100) + '%', applyMix);
 bindRange('#reverb', 'reverb', v => Math.round(v * 100) + '%', applyMix);
+const binChk = $('#binChk');
+const BANDS = [[4, 'delta'], [8, 'theta'], [13, 'alpha'], [30, 'beta'], [Infinity, 'gamma']];
+const bandOf = f => BANDS.find(b => f < b[0])[1];
+function renderBin() {
+  binChk.checked = S.binaural;
+  $('#binBox').hidden = !S.binaural;
+  const f = binFreqs();
+  $('#binHint').textContent = 'Left ear ' + hz(f[0]) + ', right ear ' + hz(f[1]) + '. The ' + hzNum(S.beat) + ' Hz pulse between them is made by your hearing. Needs headphones.';
+}
+binChk.addEventListener('change', () => { S.binaural = binChk.checked; persist(); binApply(); renderBin(); });
+bindRange('#beat', 'beat', v => hzNum(v) + ' Hz', () => { binApply(); renderBin(); });
+bindRange('#beatLevel', 'beatLevel', v => Math.round(v * 100) + '%', () => binApply());
+renderBin();
 bindSelect('#plateSel', 'plate', PLATES);
 bindRange('#zoom', 'zoom', v => v.toFixed(2) + '×');
 bindRange('#rotation', 'rotation', v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '°/min');
@@ -1194,6 +1263,7 @@ function applySettings(o) {
   wantV.forEach((on, i) => { if (V[i].on !== !!on) toggleVoice(i); });
   syncers.forEach(f => f()); syncMisc();
   retimbre(); retune(); applyHold(); layout(); updateEstimate(); updateHUD();
+  binApply(); renderBin();
   if (mode === 'primes') primesRecompute();
   persist();
 }
@@ -1567,6 +1637,12 @@ const HELP = {
   pace: {t: 'Pace', b: 'How often the voices move to a new note, and how long each note takes to fade into the next. Lower is slower and calmer. In Primes mode it sets the counting speed.'},
   volume: {t: 'Volume', b: 'The listening level. It also sets the level of any video you record, so check it before a long take.'},
   reverb: {t: 'Reverb', b: 'Adds a sense of space, like a large quiet room. Higher settings let notes hang in the air and blur into each other.'},
+  binaural: {t: 'Binaural beat', b: 'Plays a quiet pure tone in each ear, a few hertz apart. Through headphones your hearing combines the two into a slow pulse that is in neither ear alone. Through speakers the tones meet in the air and you hear an ordinary wobble instead. Some people find the pulse relaxing or good for focus. Studies disagree on whether it changes brain waves, so Nodal Glass doesn’t claim that it does. It plays whenever the sound is running, in every mode, and it is part of any video you record.'},
+  beat: {t: () => 'Beat rate: ' + hzNum(S.beat) + ' Hz', b: () => {
+    const f = binFreqs();
+    return 'How many times a second the pulse comes, which is the gap between the two tones. The left ear gets the key note, ' + hz(f[0]) + ', and the right ear gets ' + hz(f[1]) + '. Slow rates feel like a swell. Above about 30 Hz the pulse turns into a roughness, and past 40 you would only hear two notes, so the slider stops there. ' + hzNum(S.beat) + ' Hz falls in the range named ' + bandOf(S.beat) + ' in brain-wave charts: delta is below 4 Hz, theta 4 to 8, alpha 8 to 13, beta 13 to 30 and gamma above. The names only label the rate.';
+  }},
+  beatLevel: {t: 'Beat level', b: 'How loud the two tones are next to the music. The pulse works at low levels, so set it just loud enough to hear. Volume still sets the overall level.'},
   tuning: {t: () => 'Reference: ' + TUNINGS[S.tuning].label, b: () => 'The reference decides what the whole instrument is tuned to. ' + TUNE_HELP[S.tuning]},
   root: {t: 'Key', b: 'The home note the scale is built on. Changing it moves every note up or down together. The mood of the scale stays the same, only higher or lower.'},
   freq: {t: 'Frequency', b: () => TUNE_HELP.freq},
@@ -1592,7 +1668,7 @@ const HELP = {
   rec: {t: 'Record', b: 'Records the pattern and the sound together into one video file. The frame on the stage is exactly what gets recorded. The controls, the note readout and the number strip in Primes mode are left out. Keep this tab in front while recording. Shortcut: R.'}
 };
 [['#playBtn', 'start'], ['#panelBtn', 'panel'], ['#fsBtn', 'fs'], ['#shareBtn', 'share'], ['#resetBtn', 'reset'], ['#modeSeg', 'mode'], ['#exBox', 'explore'], ['#prBox', 'primes'], ['#zeros', 'zeros'],
-  ['#resetColors', 'resetColors'], ['#playSwatch', 'playColor'], ['#scaleSel', 'scale'], ['#toneSel', 'tone'], ['#pace', 'pace'], ['#volume', 'volume'], ['#reverb', 'reverb'],
+  ['#resetColors', 'resetColors'], ['#playSwatch', 'playColor'], ['#scaleSel', 'scale'], ['#toneSel', 'tone'], ['#pace', 'pace'], ['#volume', 'volume'], ['#reverb', 'reverb'], ['#binChk', 'binaural'], ['#beat', 'beat'], ['#beatLevel', 'beatLevel'],
   ['#tuneSel', 'tuning'], ['#rootSel', 'root'], ['#freqIn', 'freq'], ['#chipRow', 'solf'], ['#intonEq', 'inton'], ['#holdChk', 'hold'],
   ['#plateSel', 'plate'], ['#zoom', 'zoom'], ['#rotation', 'rotation'], ['#shimmer', 'shimmer'], ['#glass', 'glass'], ['#lines', 'lines'], ['#sandChk', 'sand'], ['#readoutChk', 'readout'],
   ['#frameSel', 'frame'], ['#fps30', 'fps'], ['#qualSel', 'quality'], ['#autoSel', 'auto'], ['#fadeChk', 'fade'], ['#recBtn', 'rec']
